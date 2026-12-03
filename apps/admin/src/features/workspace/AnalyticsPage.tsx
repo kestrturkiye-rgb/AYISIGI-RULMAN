@@ -2,7 +2,14 @@ import {useState} from 'react';
 import {rpc} from '../catalog/api';
 import {Page,Pager,State,useResource} from './common';
 import type {Row} from './api';
+import {DOMAIN_BRANDS} from '../../../../../src/branding/domains.js';
 const siteLabel=(host:string|null|undefined)=>host||'Eski kayıt / site bilinmiyor';
+// Sahip olunan tüm alan adları, henüz kaydı olmasa da filtrede 0 görüntülemeyle görünür.
+const OWNED_HOSTS:string[]=DOMAIN_BRANDS.flatMap(brand=>[brand.primary,...brand.aliases]);
+function siteOptions(domains:Row[]):Row[]{
+ const seen=new Set(domains.map(entry=>entry.site_host));
+ return [...domains,...OWNED_HOSTS.filter(host=>!seen.has(host)).map(host=>({site_host:host,views:0}))];
+}
 export default function AnalyticsPage(){
  const [from,setFrom]=useState(''),[to,setTo]=useState(''),[page,setPage]=useState(1),[session,setSession]=useState(''),[site,setSite]=useState('');
  const resource=useResource<Row>(()=>rpc('admin_analytics',{p_filters:{from,to,page,session,site}}),[from,to,page,session,site]);
@@ -11,7 +18,7 @@ export default function AnalyticsPage(){
  return <Page title="Ziyaretçi analitiği" description="Sitelerinizde analiz izni veren ziyaretçilerin yaklaşık konum, sayfa ve ürün görüntülemeleri.">
   <p className="workspace-info">Konum, IP’ye göre tahmindir; kesin adres değildir. Ham IP tutulmaz: maskelenmiş ağ ve günlük oturum özeti gösterilir. Veriler 90 gün saklanır. Geçmiş kayıtların site bilgisi sonradan tahmin edilmez. Bu rapor sayfa ve ürün görüntülemelerini kapsar; her buton tıklamasını kaydetmez.</p>
   <div className="workspace-tools">
-   <label>Site / domain<select aria-label="Site / domain" value={site} onChange={e=>changeSite(e.target.value)}><option value="">Tüm siteler</option>{site&&!(d?.domains||[]).some((entry:Row)=>(entry.site_host||'__legacy__')===site)&&<option value={site}>{site==='__legacy__'?siteLabel(null):site}</option>}{(d?.domains||[]).map((entry:Row)=><option key={entry.site_host||'__legacy__'} value={entry.site_host||'__legacy__'}>{siteLabel(entry.site_host)} · {entry.views} görüntüleme</option>)}</select></label>
+   <label>Site / domain<select aria-label="Site / domain" value={site} onChange={e=>changeSite(e.target.value)}><option value="">Tüm siteler</option>{site&&!(d?.domains||[]).some((entry:Row)=>(entry.site_host||'__legacy__')===site)&&<option value={site}>{site==='__legacy__'?siteLabel(null):site}</option>}{siteOptions(d?.domains||[]).map((entry:Row)=><option key={entry.site_host||'__legacy__'} value={entry.site_host||'__legacy__'}>{siteLabel(entry.site_host)} · {entry.views} görüntüleme</option>)}</select></label>
    <label>Başlangıç<input type="date" value={from} onChange={e=>{setFrom(e.target.value);setPage(1);}}/></label>
    <label>Bitiş<input type="date" value={to} onChange={e=>{setTo(e.target.value);setPage(1);}}/></label>
    {session&&<button className="secondary" onClick={()=>{setSession('');setPage(1);}}>Tüm oturumlar</button>}
