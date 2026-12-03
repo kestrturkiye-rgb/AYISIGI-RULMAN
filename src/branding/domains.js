@@ -4,7 +4,7 @@ export const DOMAIN_BRANDS=Object.freeze([
  {key:'teknik',name:'Rulman Teknik',primary:'rulmanteknik.com',aliases:['rulmanteknik.com.tr']},
  {key:'asistan',name:'Rulman Asistan',primary:'rulmanasistan.com',aliases:['rulmanasistan.com.tr']},
  {key:'kodu',name:'Rulman Kodu',primary:'rulmankodu.com',aliases:['rulmankodu.com.tr']},
- {key:'secim',name:'Rulman Seçim',primary:'rulmansecim.com',aliases:[]},
+ {key:'secim',name:'Rulman Seçim',primary:'rulmansecim.com',aliases:['rulmansecim.com.tr']},
 ].map(brand=>Object.freeze({...brand,aliases:Object.freeze(brand.aliases),origin:'https://'+brand.primary})));
 // Arama motorlarına gösterilen tek asıl adres. Marka siteleri açık kalır, canonical/sitemap buraya işaret eder.
 export const SEO_ORIGIN=DOMAIN_BRANDS[0].origin;

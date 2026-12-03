@@ -3,8 +3,8 @@ import {DOMAIN_BRANDS,PUBLIC_HOSTS,domainBrand,canonicalOrigin,knownBrand,SEO_OR
 import {brandSite} from '../../src/branding/site.js';import {publicHref} from '../../src/seo/urls.js';
 import {productStructuredData} from '../../src/seo/content.js';import {requestAuthOrigin} from '../../src/security/policy.mjs';
 const site={settings:{identity:{name:'Rulman Teklif'},contact:{email:'info@rulmanteklif.com'},seo:{title:'Rulman Teklif',description:'Katalog'},privacy:{controllerName:'Gerçek ticari unvan'},footer:{description:'Rulman Teklif tedarik'}},company:{name:'Rulman Teklif',phone:'0553 334 75 63',email:'info@rulmanteklif.com'},pages:[{slug:'hakkimizda',body:{title:'Hakkımızda',paragraphs:['Rulman Teklif olarak ürün seçiyoruz.','Ortak bilgi.']}}],home:[{id:'hero',content:{title:'Rulman Teklif',href:'https://rulmanteklif.com'}}],menus:[],identity:{logoUrl:'/brand/rulman-teklif.webp'},media:new Map()};
-test('twenty exact owned hosts map to five brands; lookalikes cannot gain auth or clean routes',()=>{
- assert.equal(DOMAIN_BRANDS.length,5);assert.equal(PUBLIC_HOSTS.length,20);
+test('twenty-two exact owned hosts map to five brands; lookalikes cannot gain auth or clean routes',()=>{
+ assert.equal(DOMAIN_BRANDS.length,5);assert.equal(PUBLIC_HOSTS.length,22);
  for(const brand of DOMAIN_BRANDS)for(const host of [brand.primary,...brand.aliases].flatMap(h=>[h,'www.'+h])){
   assert.equal(domainBrand({hostname:host}).key,brand.key);assert.equal(canonicalOrigin({hostname:host}),brand.origin);assert.equal(publicHref('/urunler',{hostname:host}),'/urunler');assert.equal(requestAuthOrigin(host),'https://'+host);
  }
