@@ -1,0 +1,417 @@
+@disli-cesitleri-ve-kullanim-alanlari|Dişli|Dişli çeşitleri: düz, helis, konik, sonsuz vida|disli||zincir-disli
+Dişliler iki mil arasında güç ve hareketi kaymadan aktarır. Paralel millerde düz ve helis, kesişen millerde konik, birbirini kesmeyen dik millerde sonsuz vida dişli kullanılır.
+#Karşılaştırma
+Tip|Mil konumu|Tipik verim|Öne çıkan özellik
+Düz|Paralel|%97–99|Basit, eksenel yük yok
+Helis|Paralel|%96–98|Sessiz, eksenel yük oluşturur
+Konik|Kesişen|%95–98|90° yön değişimi
+Sonsuz vida|Dik, kesişmeyen|%40–90|Yüksek oran, ısınma
+#Seçim ipucu
+Yüksek çevre hızında helis dişli gürültüyü azaltır. Helis açısının yarattığı eksenel kuvvet için yatak seçimi yeniden yapılmalıdır.
+?Sonsuz vida kendini her zaman kilitler mi?|Hayır. Kilitleme yükselme açısı ve sürtünmeye bağlıdır; titreşimle çözülebilir. Yük güvenliği için fren gerekir.
+@disli-modulu-nasil-bulunur|Dişli|Dişli modülü nasıl bulunur? Ölçüden hesaplama|disli||zincir-disli
+Düz dişlide modül m = da / (z + 2) formülüyle bulunur. da diş üstü çapı, z diş sayısıdır. Örneğin dış çapı 66 mm ve 20 dişli bir çark için m = 66/22 = 3'tür.
+#Adım adım
+• Diş sayısını sayın ve dış çapı kumpasla ölçün.
+• Diş sayısı tekse iki diş ucu tam karşılıklı gelmez; delikten diş ucuna ölçerek çapı tamamlayın.
+• Sonucu en yakın standart modülle karşılaştırın.
+• Diş yüksekliğini doğrulayın; yaklaşık 2,25 × m olmalıdır.
+#Sonuç standart çıkmazsa
+Dişli inç ölçülü (diametral pitch), profil kaydırmalı veya helis olabilir. DP = 25,4/m bağıntısıyla inç karşılığını kontrol edin.
+?Modülü farklı iki dişli çalışır mı?|Hayır. Eş çalışan dişlilerin modülü ve kavrama açısı aynı olmalıdır.
+@disli-orani-hesaplama|Dişli|Dişli oranı, devir ve moment hesabı|disli||cift-disli
+Dişli oranı i = z2/z1 = n1/n2'dir. 20 dişli pinyon 60 dişli çarkı çeviriyorsa oran 3, çıkış devri girişin üçte biridir.
+#Çok kademeli sistem
+Toplam oran, kademe oranlarının çarpımıdır. 3 ve 4 oranlı iki kademe 12 oran verir. Her kademe %97 verimliyse toplam verim yaklaşık %94'tür.
+#Ara dişli
+Araya konan tek dişli oranı değiştirmez, yalnızca dönüş yönünü çevirir.
+#Merkez mesafesi
+a = m·(z1 + z2)/2. Modül 2, 20 ve 60 diş için 80 mm'dir.
+?Çevirme oranı tek kademede kaç olabilir?|Düz ve helis dişlide yaklaşık 6–8'in altında tutulur; daha yüksek oran için kademe eklemek genellikle daha derli toplu çözüm verir.
+@disli-boslugu-backlash|Dişli|Dişli boşluğu (backlash) nedir, nasıl ölçülür?|disli||cift-disli
+Dişli boşluğu, eş çalışan dişlerin çalışmayan yüzeyleri arasındaki açıklıktır. Yağ filmi ve ısıl genleşme için gereklidir; fazlası vuruntu, azı ısınma ve sıkışma yaratır.
+#Ölçüm
+Bir dişliyi kilitleyin, komparatörü diğerinin dişine taksim çapında teğet yerleştirip ileri geri oynatın. Ölçümü en az dört konumda tekrarlayın; fark salgıyı gösterir.
+#Boşluk neden büyür?
+• Diş yüzeyi aşınması.
+• Yatak boşluğunun artması ve merkez mesafesinin açılması.
+• Kama veya göbek bağlantısının gevşemesi.
+?Konumlama makinesinde boşluk sıfırlanır mı?|Ön gerilmeli çift dişli veya düşük boşluklu redüktörle çok azaltılabilir. Standart dişliyi sıfır boşlukla çalıştırmak uygun değildir.
+@disli-hasarlari-pitting-kirilma|Dişli|Dişli hasarları: pitting, aşınma ve diş kırılması|disli||cift-disli
+Dişlide çukurcuklanma (pitting) yüzey yorulmasını, diş dibinden kırılma eğilme yorulmasını veya aşırı yükü, çizilme ise yağ filminin yetersizliğini gösterir.
+#Hasar okuma
+Görünüm|Olası neden|İlk kontrol
+Taksim çizgisinde çukurlar|Yüzey yorulması|Yük, sertlik, viskozite
+Kayma yönünde çizikler|Yağ filmi kopması|Yağ tipi, sıcaklık
+Dişin tek ucunda iz|Eksen kaçıklığı|Yatak ve gövde
+Diş dibinde çatlak|Eğilme yorulması|Darbe, servis faktörü
+#Titreşim
+Kavrama frekansı diş sayısı × mil devridir. Çevresindeki yan bantların artışı eksantriklik veya aşınma habercisi olabilir.
+?Çukurcuklanan dişli hemen değişir mi?|Başlangıç çukurları bazen durur. Alan büyüyor veya titreşim artıyorsa değişim planlanmalıdır.
+@reduktor-secimi|Dişli|Redüktör seçimi: oran, çıkış momenti ve servis faktörü|guc||cift-disli
+Redüktör, gereken çıkış momentinin servis faktörüyle çarpılmasıyla seçilir. Motor gücü tek başına yetmez; çıkış devri, günlük çalışma süresi, darbe, montaj konumu ve mil ucu yükü birlikte değerlendirilir.
+#Tipler
+Tip|Yaklaşık verim|Kullanım
+Helisel|%94–98|Sürekli çalışma
+Sonsuz vidalı|%50–90|Aralıklı, kompakt
+Konik-helisel|%94–97|Dik çıkış, yüksek moment
+Planet|%90–97|Yüksek moment yoğunluğu
+#Sipariş bilgisi
+Oran veya çıkış devri, moment, motor gücü ve gövdesi, montaj konumu, çıkış mili tipi yazılmalıdır. Konum, yağ miktarını ve havalandırma tapasının yerini değiştirir.
+?Servis faktörü kaç alınmalı?|Düzgün yük ve kısa çalışmada 1'e yakın, darbeli ve sürekli çalışmada 1,5–2 ve üzeri olabilir; üretici tablosu esas alınır.
+@reduktor-yagi-secimi|Dişli|Redüktör yağı seçimi ve değişim aralığı|gres||yaglama
+Redüktör yağı, plakada yazan ISO VG viskozite ve yağ tipine göre seçilir. Sanayi redüktörlerinde VG 220 ve VG 320 yaygındır. Sentetik PAG yağ, mineral veya PAO yağla karıştırılmamalıdır.
+#Değişim
+Mineral yağda sık kullanılan aralık yaklaşık 5.000 saat, sentetikte 10.000 saat ve üzeridir. Yüksek sıcaklık süreyi kısaltır. İlk değişim, alıştırma metal parçacıkları nedeniyle daha erken yapılabilir.
+#Yağda uyarı işaretleri
+• Süt gibi görünüm: su karışmış.
+• Koyu renk ve yanık koku: aşırı ısınma.
+• Parlak metal tozu: aşınma.
+?Sonsuz vidalı redüktöre EP yağ konur mu?|Bronz çark bazı aktif kükürtlü katkılardan etkilenebilir. Yalnızca üreticinin bronza uygun dediği yağ kullanılmalıdır.
+@kremayer-disli-hesabi|Dişli|Kremayer dişli seçimi ve ilerleme hesabı|disli||zincir-disli
+Kremayer, pinyonun dönmesini doğrusal harekete çevirir. Pinyonun bir turunda ilerleme π·m·z kadardır. Modül 2 ve 20 diş için bu 125,66 mm'dir.
+#İtme kuvveti
+F = 2000·T/d. Taksim çapı 40 mm olan pinyonda 50 Nm, yaklaşık 2.500 N teorik kuvvet verir. Sürtünme ve ivme için pay bırakılmalıdır.
+#Ek yeri
+Kremayer parçaları, ters dişli bir referans parçasıyla hizalanmalıdır. Ek yerindeki adım hatası her geçişte vuruntu olarak duyulur.
+?Düz mü helis kremayer mi?|Düz tip ekonomik ve eksenel yüksüzdür. Helis tip yüksek hızda daha sessizdir ve yük paylaşımı daha iyidir.
+@disli-malzemesi-ve-isil-islem|Dişli|Dişli malzemesi: C45, 16MnCr5, döküm ve poliamid|disli||zincir-disli
+Orta yükte C45, yüksek yük ve aşınmada sementasyon çeliği 16MnCr5, sessiz ve hafif yükte poliamid dişli kullanılır. Malzeme kadar yüzey sertliği ve taşlama kalitesi de belirleyicidir.
+#Karşılaştırma
+Malzeme|Tipik yüzey sertliği|Kullanım
+C45 ıslah|200–280 HB|Genel makine
+C45 indüksiyon|50–55 HRC|Orta-yüksek yük
+16MnCr5 sementasyon|58–62 HRC|Redüktör dişlisi
+Dökme demir|180–240 HB|Büyük, yavaş çark
+PA6 / POM|—|Sessiz, hafif yük
+#Pinyon sertliği
+Pinyon dişleri daha sık kavradığı için çarktan biraz daha sert seçilmesi yaygın bir uygulamadır.
+?Poliamid dişli yağsız çalışır mı?|Hafif yükte çalışabilir. Sıcaklık ve nem ölçüyü değiştirdiğinden boşluk çelik dişliye göre büyük bırakılır.
+@zincir-disli-secimi|Zincir|Zincir dişlisi seçimi: diş sayısı, göbek ve delik|zincir||zincir-disli
+Zincir dişlisi; zincir kodu, sıra sayısı, diş sayısı, göbek tipi ve delik çapıyla sipariş edilir. Küçük dişlide düzgün çalışma için mümkünse en az 17 diş tercih edilir.
+#Neden 17 diş?
+Zincir dişliye çokgen gibi sarılır. 11 dişte hız dalgalanması yaklaşık %4 iken 17 dişte %1,7 civarına, 25 dişte %0,8'e iner.
+#Göbek tipleri
+Tip|Özellik
+Plaka (göbeksiz)|Kaynakla veya cıvatayla bağlanır
+Tek göbekli|Delik ve kama sonradan işlenir
+Konik burçlu|Hızlı sökme, düşük salgı
+?Çift diş sayılı zincirde dişli tek sayılı mı olmalı?|Tercih edilir. Aynı bakla ve dişin sürekli karşılaşmasını önleyerek aşınmayı dağıtır.
+@zincir-uzamasi-olcumu|Zincir|Zincir uzaması nasıl ölçülür, ne zaman değişir?|zincir||zincir
+Zincir uzaması, belirli sayıda baklanın gergin hâldeki boyu nominal boyla karşılaştırılarak bulunur. Genel tahriklerde %2–3, büyük dişlili veya hassas sistemlerde yaklaşık %1–1,5 sınır alınır.
+#Örnek
+08B zincirde 20 hatve nominal 254 mm'dir. 259,1 mm ölçülürse uzama %2'dir.
+#Ölçümde dikkat
+• Zinciri gergin tutun; gevşek ölçüm yanıltır.
+• Makaraların içinden ve dışından ölçüp ortalayın.
+• Birden fazla bölgede tekrarlayın.
+?Uzayan zincirden bakla çıkarılır mı?|Gerginlik düzelir ama hatve büyüdüğü için zincir diş tepesine tırmanmaya devam eder. Sınırı aşan zincir değiştirilmelidir.
+@zincir-yaglama|Zincir|Zincir yağlama yöntemleri ve doğru yağ|zincir||yaglama
+Zincirde yağın pim ile burç arasına girmesi gerekir. Yağ, zincirin gevşek kolunda iç ve dış baklaların arasına verilmelidir. Dışa sürülen kalın gres çoğu zaman iç yüzeye ulaşamaz.
+#Yöntemler
+Zincir hızı|Yaygın yöntem
+Düşük|Fırça veya elle
+Orta|Damlatma
+Yüksek|Yağ banyosu veya disk
+Çok yüksek|Basınçlı püskürtme
+#Sıcaklığa göre viskozite
+Ortam 5–40 °C ise VG 100–150 arası yağlar yaygındır; soğukta daha ince, sıcakta daha kalın yağ kullanılır.
+?Kuru yağlayıcı ne zaman uygundur?|Toz ve elyafın yağa yapıştığı ortamlarda uygundur. Yük ve uygulama aralığı ürün verisinden doğrulanmalıdır.
+@zincir-gerginligi-ve-hizalama|Zincir|Zincir gerginliği ve dişli hizalama|zincir||zincir
+Yatay zincir tahrikte gevşek kol sehimi genellikle merkez mesafesinin %2–4'ü kadar bırakılır. Dikey veya darbeli tahrikte bu değer daha düşük tutulur.
+#Sonuçları
+Durum|Belirti
+Fazla gergin|Yatak ısınması, hızlı aşınma
+Fazla gevşek|Çırpma, diş atlama
+Hizasız|İç baklalarda yanal parlaklık
+#Hizalama
+Dişlilerin yan yüzüne düz mastar dayayın, ardından millerin paralelliğini ölçün. Gergi dişlisini gevşek kola ve en az üç diş kavrayacak biçimde yerleştirin.
+?Zincir V kayış gibi ön gergi ister mi?|Hayır. Zincir şekil bağlıdır; sürekli yüksek ön gergi yalnızca aşınmayı artırır.
+@konveyor-zinciri-secimi|Zincir|Konveyör zinciri seçimi: hatve, ek plaka ve çekme|zincir||zincir
+Konveyör zincirinde seçim, yükün toplam sürtünmesinden hesaplanan çekme kuvvetine göre yapılır. Hatve, ek plaka tipi, ortam ve dişli diş sayısı birlikte belirlenir.
+#Basit çekme hesabı
+Yatay hatta F ≈ g · μ · (taşınan kütle + zincir kütlesi). 500 kg toplam kütle ve 0,2 sürtünme için yaklaşık 981 N'dur. İki zincir varsa yük eşit paylaşmayabilir.
+#Ek plakalar
+• K1/K2: yanlarda yatay bağlantı kulağı.
+• A1/A2: tek yanda bağlantı kulağı.
+• Uzatılmış pim: yan taşıyıcı bağlantısı.
+?Kopma yüküne göre seçim yapılır mı?|Kopma yükü çalışma yükü değildir. Genel tahrikte çoğunlukla 7–10 arası güvenlik katsayısı aranır; insan veya kaldırma yükünde özel kurallar geçerlidir.
+@paslanmaz-zincir-secimi|Zincir|Paslanmaz, nikel kaplı ve plastik zincir farkları|zincir||zincir
+Sürekli ıslak veya kimyasal ortamda paslanmaz, hafif nemde nikel kaplı, yağsız ve hijyenik taşımada plastik zincir değerlendirilir. Paslanmaz zincirin aşınma ve yük dayanımı aynı ölçüdeki ısıl işlemli çelikten düşüktür.
+#Tablo
+Tip|Korozyon|Yük|Yağlama
+Karbon çelik|Düşük|Yüksek|Gerekli
+Nikel kaplı|Orta|Yüksek|Gerekli
+AISI 304|Yüksek|Orta-düşük|Önerilir
+Plastik baklalı|Çok yüksek|Düşük|Çoğunlukla gerekmez
+#Uyarı
+Klorlu temizleyici AISI 304'te çukurcuk korozyonu yaratabilir; 316 daha dayanıklıdır.
+?Paslanmaz zincire normal dişli takılır mı?|Hatve uyar. Korozyon isteniyorsa dişli de paslanmaz veya uygun plastik seçilmelidir.
+@kasnak-cesitleri|Kasnak ve kayış|Kasnak çeşitleri: V, triger, düz ve varyatör|kayis||kasnak
+V kasnak genel güç aktarımında, triger kasnak senkron harekette, düz kasnak yüksek hız ve hafif yükte, varyatör kasnak ise kademesiz hız değişiminde kullanılır.
+#Sipariş bilgisi
+Tip|Yazılması gerekenler
+V|Profil, kanal sayısı, çap, burç
+Triger|Profil, diş sayısı, kayış genişliği, flanş
+Düz|Çap, genişlik, bombe
+#Malzeme
+Dökme demir dayanıklı ve titreşim sönümleyicidir. Alüminyum düşük atalet ister; plastik hafif yük içindir.
+?3SPA200 kodu ne demek?|Genellikle 3 kanallı, SPA profilli ve 200 mm etken çaplı kasnağı gösterir. Ek kod burç tipini verebilir.
+@konik-burc-taper-lock|Kasnak ve kayış|Konik burç (taper lock) ölçüleri ve montajı|kayis||konik-burc
+Konik burç, kasnak veya dişliyi mile vidalarla sıkıştırarak bağlar. Dört haneli kodun ilk ikisi yaklaşık azami deliği, son ikisi boyu inçin onda biri cinsinden verir: 2012 için yaklaşık 2,0 ve 1,2 inç.
+#Yaygın burçlar
+Kod|Yaklaşık azami delik (mm)
+1108|28
+1210|32
+1610|42
+2012|50
+2517|65
+3020|75
+3535|90
+#Montaj
+• Konik yüzeyleri yağsız ve temiz takın.
+• Vidaları sırayla, üretici torkunda sıkın.
+• Kısa çalışmadan sonra torku yeniden kontrol edin.
+• Sökmek için vidayı itme deliğine takıp sıkın.
+?Kama olmadan kullanılabilir mi?|Hafif yükte sürtünme yetebilir; tam moment için üreticinin kama şartına uyulmalıdır.
+@kayis-gerginligi-olcumu|Kasnak ve kayış|Kayış gerginliği nasıl ölçülür?|kayis||kayis
+Kayış gerginliği sehim kuvveti veya titreşim frekansı ile ölçülür. Pratik sehim yöntemi, serbest açıklığın her 100 mm'si için yaklaşık 1,6 mm sehim oluşturan kuvveti üretici tablosuyla karşılaştırmaktır.
+#Frekans yöntemi
+T = 4·m·L²·f². m kayışın metre ağırlığı (kg/m), L serbest açıklık (m), f frekanstır (Hz). 0,12 kg/m, 0,5 m ve 40 Hz için gergi 192 N'dur.
+#Yeni kayış
+Yeni V kayış ilk saatlerde kanala oturur ve gevşer. Çalıştırdıktan sonra yeniden ölçüp çalışma gergisine ayarlayın.
+?Parmakla bastırmak yeterli mi?|Yalnızca kaba kontrol sağlar. Fazla gergi rulman yükünü fark edilmeden yükseltebilir.
+@kayis-arizalari|Kasnak ve kayış|V kayış neden kopar, ses yapar veya döner?|kayis||kayis
+Kayış sesi çoğunlukla düşük gergi ve kaymadan, kayışın kanalda dönmesi hizasızlık veya titreşimden, ani kopma ise darbe ya da montaj sırasında zorlanmadan kaynaklanır.
+#Belirti tablosu
+Belirti|Olası neden
+Yan yüzde parlama|Kayma, aşınmış kasnak
+Enine çatlak|Küçük kasnak, sıcaklık
+Şişme ve yumuşama|Yağ veya kimyasal
+Tek kayışın gevşekliği|Takım uyumsuzluğu, iç kord hasarı
+#Kasnağı da ölçün
+Kanal profili mastarıyla bakın. Kanal duvarı çukurlaşmış veya kayış dibe oturuyorsa yeni kayış kısa sürede bozulur.
+?Kayış spreyi sesi çözer mi?|Geçici olarak susturabilir ama nedeni gizler. Hizayı, gergiyi ve aşınmayı düzeltin.
+@kasnak-hizalama|Kasnak ve kayış|Kasnak hizalama: lazer ve mastar yöntemi|kayis||kasnak
+Kasnak hizasında iki ayrı hata vardır: kanalların yan yana kaçıklığı ve millerin açısal kaçıklığı. V kayışta toplam hata çoğunlukla 0,5°'nin, triger kayışta 0,25°'nin altında hedeflenir.
+#Sıra
+• Kasnağın salgısını ve mile oturmasını kontrol edin.
+• Motor ayağındaki boşluğu (soft foot) giderin.
+• Önce açısal, sonra eksenel hatayı düzeltin.
+• Gergiyi verip ölçümü tekrarlayın.
+#0,5° ne kadar eder?
+500 mm mesafede yaklaşık 4,4 mm kaçıklık demektir.
+?Farklı kalınlıktaki kasnaklarda mastar kullanılır mı?|Kenardan ölçüm yanıltır. Kanal merkezini esas alan lazer veya kanal içi hedef kullanılmalıdır.
+@v-kayis-mi-triger-mi-zincir-mi|Kasnak ve kayış|V kayış, triger kayış ve zincir karşılaştırması|kayis||triger
+Darbe ve düşük maliyet için V kayış, kaymasız ve yağsız senkron tahrik için triger, düşük hızda yüksek kuvvet ve zor ortam için zincir tercih edilir.
+#Karşılaştırma
+Özellik|V kayış|Triger|Zincir
+Tipik verim|%93–96|%97–99|%96–98
+Kayma|Var|Yok|Yok
+Yağlama|Yok|Yok|Gerekli
+Aşırı yükte|Kayar|Diş atlar|Zorlanır
+Gürültü|Düşük|Orta|Orta-yüksek
+#Dönüşümde dikkat
+V kayıştan trigere geçince kayma sigortası kaybolur. Kalkış darbesi mile ve makineye doğrudan geçebilir; yumuşak yol verici gerekebilir.
+?Enerji tasarrufu garanti mi?|Hayır. Kazanç mevcut kayışın durumuna bağlıdır. Öncesi ve sonrası güç ölçümüyle doğrulanmalıdır.
+@triger-kasnak-olcusu|Kasnak ve kayış|Triger kasnak ölçüsü ve diş sayısı nasıl bulunur?|triger||triger
+Triger kasnağın etken çapı d = z·p/π formülüyle bulunur. Etken çap, kayış kordunun geçtiği daire olduğu için kumpasla ölçülen dış çaptan biraz büyüktür.
+#Örnek
+HTD 8M, 30 dişli kasnakta etken çap 30·8/π = 76,39 mm'dir. Ölçülen dış çap yaklaşık 75 mm çıkar.
+#Tanıma adımları
+• On dişi ölçüp hatveyi bulun.
+• Diş biçiminin yuvarlak mı trapez mi olduğuna bakın.
+• Diş sayısı, genişlik, flanş ve delik ölçüsünü yazın.
+?En az kaç diş kavramalı?|Tam güç için genellikle en az 6 dişin kavraması istenir. Daha az kavramada taşıma kapasitesi düşürülür.
+@yag-kecesi-montaji|Keçe|Yağ keçesi nasıl takılır? Montaj hataları|kece||kece
+Yağ keçesi, dudağı yağlanarak ve yuvaya dik biçimde, dış çapına yakın bir çakma burcuyla takılır. Yaylı dudak tutulacak yağa bakmalıdır.
+#Montaj adımları
+• Mil ve yuvayı çapak, pas ve izden arındırın.
+• Dudağa çalışma yağı veya uygun gres sürün.
+• Kama kanalı ve dişi bant ya da kovanla örtün.
+• Keçeyi eşit kuvvetle dik yerleştirin.
+#Mil şartı
+Yüzey pürüzlülüğü çoğunlukla Ra 0,2–0,8 µm, sertlik en az 45 HRC civarında istenir. Spiral taşlama izi yağı dışarı pompalayabilir.
+?Yeni keçe neden hemen kaçırır?|Ters takılma, kesilmiş dudak, aşınmış mil, tıkalı havalandırma veya aşırı yağ seviyesi en sık nedenlerdir.
+@kece-tipleri-tc-sc-tb|Keçe|Keçe tipleri: TC, SC, TB, SB ve VC farkı|kece||kece
+Piyasa kodlarında T toz dudağı bulunan çift dudağı, S tek dudağı gösterir. İkinci harf C dış yüzeyin kauçuk, B ise metal olduğunu belirtir. V tipinde çoğunlukla yay bulunmaz.
+#Tablo
+Tip|Dış yüzey|Toz dudağı|Yay
+SC|Kauçuk|Yok|Var
+TC|Kauçuk|Var|Var
+SB|Metal|Yok|Var
+TB|Metal|Var|Var
+VC|Kauçuk|Yok|Yok
+#Seçim
+Alüminyum veya bölünmüş gövdede kauçuk dış yüzey iyi sızdırır. Metal dış yüzey daha rijit oturur, fakat yuva kalitesine daha duyarlıdır.
+?Kodlar her markada aynı mı?|Hayır. DIN 3760'ta A tipi kauçuk, B metal dış yüzeydir; AS ve BS toz dudaklıdır. Kesit çizimiyle doğrulayın.
+@kece-mil-hizi-siniri|Keçe|Keçe çevre hızı hesabı ve malzeme sınırı|kece||kece
+Keçe dudak hızı v = π·d·n/60.000 formülüyle m/s olarak bulunur. 50 mm mil 3.000 dev/dk dönerse hız 7,85 m/s'dir.
+#Yaklaşık sınırlar
+Malzeme|Basınçsız çalışma
+NBR|10–14 m/s
+ACM|20 m/s civarı
+FKM|30–35 m/s
+PTFE dudak|30 m/s ve üzeri
+#Sınırı düşürenler
+Gresle yağlama, toz dudağı, basınç ve yetersiz yağ, dudak sıcaklığını artırır. Standart keçe genellikle yalnızca yaklaşık 0,2–0,5 bar basınca uygundur.
+?Dudak sıcaklığı yağ sıcaklığıyla aynı mı?|Hayır. Sürtünme nedeniyle dudak, yağdan 20–40 °C daha sıcak olabilir.
+@v-ring-ve-labirent-kece|Keçe|V-ring, labirent ve keçeli sızdırmazlık farkı|kece||v-ring
+V-ring mille birlikte dönen ve yüze temas eden kauçuk halkadır. Labirent temassızdır ve yüksek hıza uygundur. Yün keçe ise düşük hızlı, gresli yatakta basit çözümdür.
+#Karşılaştırma
+Tip|Temas|Güçlü yönü|Zayıf yönü
+V-ring|Yüze|Toz ve su sıçraması|Basınç tutmaz
+Labirent|Yok|Yüksek hız, aşınmaz|Duran suya yetersiz
+Yün keçe|Mile|Ucuz, kolay|Düşük hız
+Radyal keçe|Mile|Yağ tutma|Mil aşınması
+#Birlikte kullanım
+Çamurlu ortamda dışta V-ring veya labirent, içte radyal keçe kullanmak ana dudağı korur.
+?V-ring yağ keçesi yerine geçer mi?|Genellikle hayır. Yağ seviyesinin altında ana sızdırmaz olarak kullanılmamalıdır.
+@mekanik-salmastra-secimi|Keçe|Mekanik salmastra seçimi ve kaçak nedenleri|kece||kece
+Mekanik salmastra, biri dönen biri sabit iki düz yüzeyin ince sıvı filmiyle sızdırmazlık sağlamasıdır. Akışkan, basınç, sıcaklık, mil çapı ve devir birlikte verilmeden güvenli seçim yapılamaz.
+#Yüzey çiftleri
+Çift|Genel kullanım
+Karbon – seramik|Temiz su, hafif görev
+Karbon – silisyum karbür|Su ve birçok kimyasal
+SiC – SiC|Aşındırıcı sıvı
+TC – TC|Darbeli, aşındırıcı görev
+#Kaçak nedenleri
+• Kuru çalışma ve yüzey çatlağı.
+• Kristalleşen sıvı.
+• Kaplin ayarsızlığı ve mil salgısı.
+• Parmak izi veya kirle montaj.
+?Birkaç damla kaçak normal mi?|Görünmez buharlaşma normaldir. Sürekli damlama arıza sayılır; tehlikeli akışkanda hiçbir görünür kaçak kabul edilmemelidir.
+@hidrolik-kece-secimi|Keçe|Hidrolik silindir keçeleri: boğaz, piston ve toz keçesi|kece||hidrolik-kece
+Boğaz keçesi çubuk tarafından dış kaçağı, piston keçesi iki hazne arasındaki iç kaçağı, toz keçesi ise kir girişini önler. Yataklama bandı yükü taşıyarak metal temasını engeller.
+#Belirtiden parçaya
+Belirti|İlk şüpheli
+Çubuktan yağ sızması|Boğaz keçesi, çubuk yüzeyi
+Yükte yavaş inme|Piston keçesi veya valf
+Çubukta boyuna çizik|Kir, toz keçesi, yatak bandı
+#Ölçü alma
+Eski keçe şişmiş olabilir; silindirdeki kanal çapını, genişliğini ve çubuk çapını ölçün. Akışkanı, basıncı ve sıcaklığı ekleyin.
+?Basınçlı silindir hemen açılır mı?|Hayır. Yükü mekanik olarak destekleyin, basıncı tamamen boşaltın. Basınçlı yağ deriyi delip ciddi yaralanma yaratabilir.
+@mil-asinmasi-kece-burcu|Keçe|Keçe yeri aşınmış mil nasıl tamir edilir?|kece||kece
+Keçe dudağının açtığı iz ince tamir burcu, kaplama ve taşlama ya da mil değişimiyle giderilir. Sığ izde burç genellikle en hızlı seçenektir ve çoğu zaman aynı ölçüde keçe kullanılmasına izin verir.
+#Karar
+Durum|Seçenek
+Tırnakla hissedilen sığ iz|Tamir burcu
+Derin kanal|Dolgu ve burç veya kaplama
+Çatlak, eğrilik|Mili değiştir
+#Burç montajı
+Mili aşınmamış yerden ölçün, burcu kendi çakma kovanıyla düz ilerletin. Derin izi uygun metal dolguyla doldurun.
+?Keçeyi birkaç milimetre kaydırmak olur mu?|Yuva derinliği yetiyorsa olabilir. Dudak temiz mil bölgesine gelmeli, yağ kanalı kapanmamalıdır.
+@kama-olculeri-din-6885|Genel sanayi|Kama ölçüleri: DIN 6885 tablosu|guc||kaplin
+DIN 6885 paralel kama kesiti mil çapına göre seçilir. Örneğin 25 mm mil için 8×7 mm, 40 mm mil için 12×8 mm kama kullanılır.
+#Tablo (mm)
+Mil çapı|Kama b×h|Mil kanalı t1|Göbek kanalı t2
+10–12|4×4|2,5|1,8
+12–17|5×5|3|2,3
+17–22|6×6|3,5|2,8
+22–30|8×7|4|3,3
+30–38|10×8|5|3,3
+38–44|12×8|5|3,3
+44–50|14×9|5,5|3,8
+50–58|16×10|6|4,3
+58–65|18×11|7|4,4
+65–75|20×12|7,5|4,9
+#Boy kontrolü
+Kama yan yüz basıncı p = 2000·T/(d·l·(h − t1)) ile yaklaşık kontrol edilir. Göbek malzemesi zayıfsa sınır göbeğe göre alınır.
+?Sınır çapta hangisi seçilir?|Standartta aralık alt değerin üzerinden üst değere kadardır; 30 mm mil 8×7 grubundadır.
+@civata-sikma-torku|Genel sanayi|Cıvata sıkma torku tablosu: 8.8, 10.9, 12.9|guc||kaplin
+Cıvata torku çap, kalite ve sürtünmeye bağlıdır. Yaklaşık 0,12–0,14 sürtünme için M10 8.8 kalitede 45–50 Nm, M12'de 80–85 Nm yaygın değerlerdir.
+#Yaklaşık tork (Nm), normal diş
+Cıvata|8.8|10.9|12.9
+M6|10|14|17
+M8|25|36|43
+M10|49|72|84
+M12|85|125|145
+M16|210|310|365
+M20|425|610|710
+#Uyarı
+Yağlı veya kaplamalı cıvatada sürtünme düşer; aynı tork cıvatayı aşırı gerebilir. Makine üreticisinin değeri her zaman önceliklidir.
+?Cıvata yeniden kullanılabilir mi?|Akma sınırına kadar sıkılan, uzamış veya dişi hasarlı cıvata kullanılmaz. Kritik bağlantılarda yenilenir.
+@tolerans-nedir-h7-g6|Genel sanayi|H7/g6 tolerans nedir? Geçme tablosu nasıl okunur?|isitma||bilyali
+H7 deliğin, g6 milin tolerans alanıdır. 25 mm ölçüde H7 delik +0/+21 µm, g6 mil −7/−20 µm aralığındadır; ikisi birlikte 7–41 µm boşluk verir.
+#Yaygın geçmeler
+Geçme|Karakter|Örnek
+H7/f7|Boşluklu|Yağlı kaymalı yatak
+H7/g6|Dar boşluklu|Hassas kayma
+H7/h6|Kaygan|Konumlama
+H7/k6|Geçiş|Kamalı göbek
+H7/p6|Sıkı|Kalıcı burç
+#25 mm mil için sapmalar
+Alan|µm
+g6|−7 / −20
+h6|0 / −13
+k6|+15 / +2
+m6|+21 / +8
+p6|+35 / +22
+?Harf büyüklüğü ne anlatır?|Büyük harf deliği, küçük harf mili gösterir. Sayı tolerans genişliğini belirler; küçük sayı daha dardır.
+@yuzey-puruzlulugu-ra|Genel sanayi|Ra yüzey pürüzlülüğü nedir? İşleme tablosu|isitma||bilyali
+Ra, yüzey profilinin ortalama çizgiden mutlak sapmalarının ortalamasıdır ve mikrometreyle verilir. Küçük Ra daha düzgün yüzey demektir, fakat tek başına yağ tutma veya çizik derinliğini anlatmaz.
+#Tipik değerler
+İşlem|Ra (µm)
+Kaba tornalama|6,3–12,5
+İnce tornalama|0,8–3,2
+Taşlama|0,2–0,8
+Honlama|0,05–0,4
+Lepleme|0,02–0,2
+#Uygulama
+Rulman oturma yüzeylerinde çoğunlukla Ra 0,4–1,6 µm, keçe yerinde 0,2–0,8 µm hedeflenir.
+?Ra ile Rz aynı mı?|Hayır. Rz tepe-vadi yüksekliğine dayanır. Sabit bir çevirme katsayısı yoktur; Rz çoğunlukla Ra'nın 4–7 katı çıkar.
+@celik-cinsleri-c45-st37-42crmo4|Genel sanayi|St37, C45, 42CrMo4: çelik cinsleri ve kullanım|guc||kaplin
+St37 (S235) genel konstrüksiyonda, C45 orta yüklü millerde, 42CrMo4 yüksek mukavemetli mil ve cıvatalarda kullanılır. Seçimde akma dayanımı, kaynak ve ısıl işlem birlikte değerlendirilir.
+#Karşılaştırma
+Çelik|Yaklaşık akma (MPa)|Kaynak|Kullanım
+S235 / St37|235|Kolay|Şase, plaka
+S355 / St52|355|İyi|Yüklü konstrüksiyon
+C45|340–490|Dikkat ister|Mil, pim
+42CrMo4 ıslah|650–900|Zor|Ağır yüklü mil
+16MnCr5|Çekirdeğe bağlı|Orta|Sementasyon dişlisi
+#Belge
+Kritik parçada malzeme sertifikasını ve ısıl işlem sertliğini isteyin. Renk veya kıvılcımla cins tahmini kesin değildir.
+?C45 milin sertleştirilmesi gerekir mi?|Keçe, iğneli rulman veya kayma yüzeyi çalışıyorsa çoğu zaman indüksiyonla sertleştirme gerekir.
+@kestirimci-bakim-nedir|Genel sanayi|Kestirimci bakım nedir? Yöntemler ve başlangıç planı|frekans||durum-izleme
+Kestirimci bakım, arızayı titreşim, sıcaklık, yağ veya akım verisindeki değişimden önceden fark edip müdahaleyi planlamaktır. Amaç en çok ölçüm yapmak değil, karar verdirecek ölçümü yapmaktır.
+#Yöntem seçimi
+Yöntem|Güçlü olduğu alan
+Titreşim|Balans, ayar, rulman, dişli
+Termografi|Pano, kaplin, sürtünme
+Yağ analizi|Redüktör, hidrolik
+Ultrason|Erken yağsızlık, hava kaçağı
+#Başlangıç
+• Duruşu pahalı 10 makineyi seçin.
+• Sabit ölçüm noktası işaretleyin.
+• Sağlam durumda referans alın.
+• Alarm eşiği ve sorumluyu yazın.
+?Planlı bakımın yerini tamamen alır mı?|Hayır. Filtre, emniyet donanımı ve yasal kontroller gibi işler süreye bağlı kalır.
+@titresim-siniri-iso-10816-20816|Genel sanayi|Makine titreşimi kaç mm/s olmalı? ISO 20816 yaklaşımı|frekans||durum-izleme
+Orta boy, rijit ayaklı makinelerde yaklaşık 1,4 mm/s altı yeni makine, 2,8 mm/s altı uzun süreli çalışma, 4,5 mm/s üzeri ise hasar riski bölgesi olarak sık kullanılır. Sınırlar makine grubu ve ayak tipine göre değişir.
+#Bölgeler
+Bölge|Anlam
+A|Yeni devreye alınan makine
+B|Sınırsız uzun çalışma
+C|Sınırlı süre, düzeltme planla
+D|Hasar oluşturabilir
+#Ölçüm
+Yatak üzerinde yatay, dikey ve eksenel ölçüm alın. 10–1.000 Hz RMS hız genel durum içindir; erken rulman arızası için yüksek frekanslı zarf ölçümü de gerekir.
+?Tek ölçümle karar verilir mi?|Seviyenin yanında değişim hızı önemlidir. Aynı yük ve devirdeki geçmiş ölçümlerle karşılaştırın.
+@enerji-verimliligi-motor-ie3-ie4|Genel sanayi|IE3 ve IE4 motor farkı, tasarruf hesabı|guc||kaplin
+IE sınıfı motor verimini gösterir; IE4, IE3'ten daha verimlidir. Yıllık tasarruf, mil gücü × saat × (1/η1 − 1/η2) ile hesaplanır.
+#Örnek
+11 kW mil gücü, 6.000 saat, %91,4 ve %93,3 verim için fark yılda yaklaşık 1.470 kWh'tir. Elektrik fiyatınızla çarparak geri ödeme süresini bulun.
+#Önce sistemi kontrol edin
+Kısılan fan veya pompada hız kontrolü, motor değişiminden daha fazla kazandırabilir. Aşırı büyük motorun düşük yükte verimi ve güç faktörü de düşer.
+?Sarılan motor verim kaybeder mi?|Doğru yöntemle kayıp çok küçük olabilir. Aşırı ısıyla sökülen sargı sac paketine zarar verip kayıpları artırabilir.
+@is-guvenligi-kilitleme-etiketleme|Genel sanayi|Bakımda kilitleme etiketleme (LOTO) nasıl uygulanır?|||kaplin
+Kilitleme etiketleme, bakım sırasında makinenin beklenmedik çalışmasını ve depolanmış enerjinin açığa çıkmasını önler. Stop düğmesine basmak enerji izolasyonu değildir.
+#Temel sıra
+• Elektrik, hava, hidrolik, yay ve ağırlık gibi tüm enerjileri belirleyin.
+• İlgilileri bilgilendirip makineyi durdurun.
+• Enerjiyi ayırın, kişisel kilit ve etiketi takın.
+• Artık enerjiyi boşaltın veya mekanik destekleyin.
+• Yetkili kişi enerjisizliği doğrulasın ve çalıştırmayı denesin.
+#Geri alma
+Aletleri ve kişileri uzaklaştırın, koruyucuları takın. Her çalışan yalnızca kendi kilidini kaldırmalıdır.
+?Kısa işlerde uygulanmayabilir mi?|Sürenin kısa olması riski kaldırmaz. İşyerinin yazılı prosedürü ve risk değerlendirmesi uygulanmalıdır.

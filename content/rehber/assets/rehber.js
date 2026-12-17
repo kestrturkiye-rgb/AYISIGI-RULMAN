@@ -10,6 +10,11 @@ isitma:v=>{const g=.0115*v.d*v.dT;return `Delik genleşmesi ≈ ${f(g,0)} µm\nM
 frekans:v=>{const r=v.n/60,k=v.Dw/v.dm*Math.cos(v.a*Math.PI/180);return `Mil fr = ${f(r)} Hz\nBPFO = ${f(v.Z/2*r*(1-k))} Hz\nBPFI = ${f(v.Z/2*r*(1+k))} Hz\nBSF = ${f(v.dm/(2*v.Dw)*r*(1-k*k))} Hz\nFTF = ${f(r/2*(1-k))} Hz`},
 kayis:v=>{const[a,b]=[v.D1,v.D2];return `Çıkış devri n2 = ${f(v.n*a/b,0)} dev/dk\nÇevirme oranı = ${f(b/a)}\nKayış hızı = ${f(Math.PI*a*v.n/6e4,1)} m/s\nKayış boyu ≈ ${f(2*v.a+Math.PI/2*(a+b)+(b-a)**2/(4*v.a),0)} mm`},
 guc:v=>{const t=9550*v.P/v.n;return `Motor momenti = ${f(t,1)} Nm\nServis faktörüyle = ${f(t*v.k,1)} Nm\nRedüktör çıkışı = ${f(t*v.i*v.e/100,1)} Nm, ${f(v.n/v.i,0)} dev/dk`},
+disli:v=>`Pinyon: d = ${f(v.m*v.z1)} mm, dış çap = ${f(v.m*(v.z1+2))} mm\nÇark: d = ${f(v.m*v.z2)} mm, dış çap = ${f(v.m*(v.z2+2))} mm\nOran = ${f(v.z2/v.z1,3)} · Merkez mesafesi = ${f(v.m*(v.z1+v.z2)/2)} mm`,
+zincir:v=>`Taksim çapı = ${f(v.p/Math.sin(Math.PI/v.z))} mm\nZincir hızı = ${f(v.z*v.p*v.n/6e4,3)} m/s`,
+triger:v=>`Etken çap = ${f(v.z*v.p/Math.PI)} mm\nKayış hızı = ${f(v.z*v.p*v.n/6e4,1)} m/s`,
+kece:v=>{const s=Math.PI*v.d*v.n/6e4;return `Dudak hızı = ${f(s)} m/s\n`+(s<=12?'NBR ön seçim aralığında':s<=30?'FKM veya uygun özel malzeme değerlendirin':'Standart keçe sınırının üzerinde; temassız çözüm değerlendirin')},
+vidali:v=>`İlerleme hızı = ${f(v.p*v.n/1000)} m/dk (${f(v.p*v.n/60,1)} mm/s)\nTahrik momenti = ${f(v.F*v.p/(2000*Math.PI*v.e/100))} Nm\nMekanik güç = ${f(v.F*v.p*v.n/6e4,0)} W`,
 kod:v=>{const c=String(v.kod).toUpperCase().trim(),m=c.match(/^(NUP|NU|NJ|N)?\s*(\d{3,5})/);if(!m)return 'Bu kod çözülemedi. Örnek: 6205-2RS C3';const s=m[2];let d,seri;if(s.length===3&&!m[1]){d=+s[2];seri='sabit bilyalı, minyatür seri'}else{const k=+s.slice(-2);d=[10,12,15,17][k]??k*5;seri=m[1]?m[1]+' silindirik makaralı':SERI[s.slice(0,-2)]}
 if(!seri)return 'Bu seri araçta tanımlı değil; ölçüyle arayın.';const e=c.slice(m[0].length),x=EK.filter(([r])=>r.test(e)).map(r=>r[1]);return `Tip: ${seri}\nİç çap: ${d} mm\n`+(x.length?'Ekler: '+x.join('; '):e.trim()?'Ek tanınmadı: '+e.trim():'Ek yok: genellikle açık tip, normal boşluk')}};
 const q=new URLSearchParams(location.search);

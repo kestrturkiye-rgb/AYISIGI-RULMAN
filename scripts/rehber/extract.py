@@ -18,8 +18,8 @@ for r in ix['rows']:
     c=r[1].replace(' ','').upper(); m=want.match(c)
     if m and ix['categories'][r[3]] in('Bilyalı rulmanlar','Makaralı rulmanlar','Eksenel rulmanlar'): g[m[1]].append((r,c))
 out={}
-def kn(a,d):  # bazı kayıtlar N cinsinden girilmiş; kN'ye çevir
-    a=[x/1000 if x>600 and d<=200 else x for x in a]
+def kn(a,lim):  # bazı kayıtlar N cinsinden girilmiş; kN'ye çevir
+    a=[x/1000 if x>lim else x for x in a]
     m=st.median_low(a) if a else 0
     return [x for x in a if m*.6<=x<=m*1.5]
 def med(a): return st.median_low(a) if a else None
@@ -38,7 +38,7 @@ for k,rs in g.items():
             elif 'hız' in l and 'gres' in l: x=num(v,1); x and x<200000 and G.append(x)
             elif 'hız' in l and ('yağ' in l): x=num(v,1); x and x<200000 and O.append(x)
             elif 'ağırlı' in l and 'kg' in (n+v).lower(): x=num(v); x and W.append(x)
-    C=kn(C,d[0]);C0=kn(C0,d[0])
+    C=kn(C,.08*d[1]*d[2]);C0=kn(C0,.08*d[1]*d[2])
     out[k]=dict(d=d[0],D=d[1],B=d[2],C=med(C),Cmin=min(C,default=None),Cmax=max(C,default=None),C0=med(C0),g=med(G),o=med(O),w=med(W),n=len(rs),nc=len(C),brands={b:sorted(s)[:4] for b,s in sorted(B.items(),key=lambda t:(-len(t[1]),t[0]))[:10]},agree=dims[d]/sum(dims.values()))
 json.dump(out,open('content/rehber/bearings.json','w'),ensure_ascii=False,indent=0,sort_keys=True)
 print(len(out),sum(1 for v in out.values() if v['C'] and v['C0']))

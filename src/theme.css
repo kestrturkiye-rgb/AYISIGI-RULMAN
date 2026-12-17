@@ -39,3 +39,5 @@ h1,h2,h3,h4,.about-monogram{font-family:var(--site-font,'Noto Sans',Arial,sans-s
 .member-erasure-dialog{width:min(32rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;margin:auto}.member-erasure-dialog::backdrop{background:rgb(15 35 25 / 60%)}
 
 .campaign-image{display:block;width:100%}.campaign-card h3 a:hover,.product-title:hover{text-decoration:underline}
+
+.academy-search{width:100%;max-width:520px;padding:12px 14px;border:1px solid #93a59a;font-size:16px;margin:0 0 18px}.article-card-image img[src$='.svg']{object-fit:contain}
