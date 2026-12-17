@@ -16,5 +16,5 @@ export function replaceProductAddress(slug,path=productPath(slug)){
  window.dispatchEvent(cleanHost()?new PopStateEvent('popstate'):new HashChangeEvent('hashchange'));
 }
 
-export const reservedProductSlugs=new Set(['en','admin','api','assets','fonts','brand','urun','urunler','akademi']);
+export const reservedProductSlugs=new Set(['en','admin','api','assets','fonts','brand','urun','urunler','akademi','rehber','araclar']);
 export function bearingSlugFromPath(path){const match=path.match(/^\/([^/]+)\/rulman$/);return match&&!reservedProductSlugs.has(match[1])?match[1]:null;}

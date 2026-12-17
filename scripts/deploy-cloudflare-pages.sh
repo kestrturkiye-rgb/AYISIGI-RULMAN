@@ -44,7 +44,7 @@ if [ "$BRANCH" = main ]; then
  echo "▶ Canlı kontrol"
  sleep 5
  fail=0
- for p in / /6001-2rs/rulman /admin/ /sitemap.xml /api/auth/session; do
+ for p in / /6001-2rs/rulman /admin/ /sitemap.xml /rehber /rehber/6205-rulman-olculeri /rehber-sitemap.xml /api/auth/session; do
   code=$(curl -s -m 30 -o /dev/null -w "%{http_code}" "https://rulmanteklif.com$p" || echo 000)
   echo "  $p → $code"; [ "$code" = 200 ] || fail=1
  done

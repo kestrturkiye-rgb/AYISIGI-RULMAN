@@ -7,6 +7,7 @@ import {cp,mkdir,readFile,writeFile,readdir,rm,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SEO_ORIGIN} from '../src/branding/domains.js';
+import {build as buildGuides} from './rehber/build.mjs';
 
 const out=process.argv[2];
 if(!out)throw Error('Çıktı klasörü verin: node scripts/package-cloudflare-pages.mjs <klasör>');
@@ -18,6 +19,7 @@ for(const name of ['dist/index.html','dist/admin/index.html'])if((await readFile
 
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 await cp(from('dist'),to('dist'),{recursive:true});
+await buildGuides(to('dist')); // /rehber, /araclar, rehber-sitemap.xml ve llms.txt
 await cp(from('deploy/cloudflare-pages/functions'),to('functions'),{recursive:true});
 await cp(from('deploy/cloudflare-pages/lib'),to('lib'),{recursive:true});
 await cp(from('deploy/cloudflare-pages/wrangler.toml'),to('wrangler.toml'));
@@ -37,5 +39,5 @@ await writeFile(to('dist/_headers'),'/*\n'+Object.entries(security).map(([k,v])=
 // Yalnızca bu yollar fonksiyonu tetikler; geri kalan her şey statik (ücretsiz, sınırsız).
 await writeFile(to('dist/_routes.json'),JSON.stringify({version:1,include:['/api/*','/sitemap*'],exclude:[]},null,1)+'\n');
 // robots.txt artık tüm alan adlarında aynı (tek asıl adres).
-await writeFile(to('dist/robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /hesabim\nDisallow: /teklif\nDisallow: /en/hesabim\nDisallow: /en/teklif\nSitemap: '+SEO_ORIGIN+'/sitemap.xml\n');
+await writeFile(to('dist/robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /hesabim\nDisallow: /teklif\nDisallow: /en/hesabim\nDisallow: /en/teklif\nSitemap: '+SEO_ORIGIN+'/sitemap.xml\nSitemap: '+SEO_ORIGIN+'/rehber-sitemap.xml\n');
 console.log('Cloudflare Pages paketi hazır: '+out);

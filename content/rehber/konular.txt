@@ -1,0 +1,542 @@
+@rulman-omru-nasil-hesaplanir|Hesaplama|Rulman ömrü nasıl hesaplanır? L10 formülü ve örnek|omur|6205 6305
+Rulmanın temel anma ömrü L10 = (C/P)^p formülüyle, milyon devir olarak hesaplanır. C dinamik yük kapasitesi, P eşdeğer yüktür; p bilyalı rulmanda 3, makaralı rulmanda 10/3 alınır. Saate çevirmek için sonuç 1.000.000/(60·n) ile çarpılır.
+#Örnek hesap
+C = 14,8 kN olan 6205, P = 1,5 kN yükte (14,8/1,5)³ ≈ 961 milyon devir yapar. 1.500 dev/dk için bu yaklaşık 10.700 saattir.
+#Yük ve devir ömrü nasıl etkiler?
+Değişiklik|Bilyalı rulman ömrü
+Yük yarıya iner|8 kat artar
+Yük %20 artar|Yaklaşık %42 azalır
+Devir iki katına çıkar|Saat olarak yarıya iner
+#L10 neyi garanti etmez?
+L10, aynı koşullarda çalışan rulmanların %90'ının ulaşması beklenen ömürdür; tek bir rulmanın ömrünü söylemez. Kirlenme, yetersiz yağ filmi ve montaj hatası gerçek ömrü hesabın çok altına düşürebilir. ISO 281 bu etkiler için a_ISO düzeltme katsayısını tanımlar.
+?L10h kaç saat olmalı?|Uygulamaya bağlıdır. Aralıklı çalışan ev aletlerinde birkaç bin saat yeterli olabilirken sürekli çalışan endüstriyel makinelerde genellikle on binlerce saat hedeflenir.
+@esdeger-dinamik-yuk-hesabi|Hesaplama|Eşdeğer dinamik yük (P) nasıl hesaplanır?|esdeger|6206 7208
+Eşdeğer dinamik yük P = X·Fr + Y·Fa formülüyle bulunur. Fr radyal, Fa eksenel yüktür; X ve Y katsayıları rulman tipine ve Fa/Fr oranına göre üretici kataloğundan alınır. Eksenel yük küçükse P = Fr kabul edilir.
+#Sabit bilyalı rulmanda katsayılar
+Fa/C0 oranı e sınır değerini belirler. Fa/Fr ≤ e ise X=1, Y=0; Fa/Fr > e ise X=0,56 ve Y aşağıdaki tablodan alınır.
+Fa/C0|e|Y
+0,014|0,19|2,30
+0,028|0,22|1,99
+0,056|0,26|1,71
+0,11|0,30|1,45
+0,17|0,34|1,31
+0,28|0,38|1,15
+0,42|0,42|1,04
+0,56|0,44|1,00
+#Örnek
+C0 = 11,26 kN olan 6206 rulmanda Fr = 2 kN, Fa = 1,2 kN olsun. Fa/C0 ≈ 0,107 için e ≈ 0,30; Fa/Fr = 0,6 bunu aşar. P = 0,56·2 + 1,46·1,2 ≈ 2,9 kN bulunur.
+?P değeri Fr'den küçük çıkarsa ne yapılır?|Sabit bilyalı rulmanda P, Fr değerinden küçük alınmaz; bu durumda P = Fr kullanılır.
+@statik-yuk-guvenligi-s0|Hesaplama|Statik yük güvenlik katsayısı s0 nedir, kaç olmalı?|omur|6210 22210
+Statik güvenlik katsayısı s0 = C0/P0 oranıdır ve rulmanın dururken, çok yavaş dönerken veya darbe aldığında kalıcı iz bırakmadan yük taşıyıp taşıyamayacağını gösterir.
+#Yaklaşık hedef değerler
+Çalışma koşulu|Bilyalı|Makaralı
+Sakin, titreşimsiz|0,5–1|1–1,5
+Normal|1–1,5|1,5–3
+Darbeli|1,5 ve üzeri|3 ve üzeri
+Yüksek sessizlik beklentisi|2|3
+#Ne zaman kontrol edilir?
+Vinç kancası, döner tabla, kantar ve uzun süre bekleyen makinelerde ömür hesabı tek başına yetmez. Kesin alt sınır ilgili üreticinin kataloğundan alınmalıdır.
+?C ile C0 arasındaki fark nedir?|C dönen rulmanın yorulma ömrü hesabında, C0 ise duran veya çok yavaş dönen rulmanın kalıcı deformasyon kontrolünde kullanılır.
+@rulman-gres-miktari-hesaplama|Yağlama|Rulmana kaç gram gres basılır? Hesaplama yöntemi|gres|6208 22212
+Periyodik yağlamada yaygın kullanılan yaklaşım G = 0,005 · D · B formülüdür. D dış çap (mm), B genişlik (mm), G gram cinsinden gres miktarıdır. Örneğin 80×18 mm ölçülü bir rulman için yaklaşık 7,2 gram gerekir.
+#Fazla gres neden zararlıdır?
+Rulman içi tamamen dolduğunda gres sürekli çalkalanır, sıcaklık yükselir ve yağ ayrışır. İlk dolumda rulmanın iç boşluğu doldurulur, yatak gövdesinin boş hacmi ise genellikle %30–50 arasında bırakılır.
+#Gres tabancası dozu
+Pompanın bir basışta kaç gram verdiği modele göre değişir. On basışı tartıp ona bölmek, sahada en güvenilir yöntemdir.
+?Kapaklı rulmana gres basılır mı?|Hayır. 2RS ve ZZ rulmanlar fabrikada greslenir ve normalde yeniden yağlanmaz.
+@rulman-yaglama-araligi|Yağlama|Rulman yeniden yağlama aralığı neye göre belirlenir?|gres|6310 22216
+Yeniden yağlama aralığı; rulman tipi, n·dm hız değeri, yük, sıcaklık ve kirliliğe göre belirlenir. Üretici diyagramları genellikle 70 °C referans alır; üzerindeki her 15 °C için aralık yarıya indirilir.
+#Aralığı kısaltan koşullar
+• Dikey mil: aralık yaklaşık yarıya iner.
+• Toz, su veya buhar: sahadaki gres durumuna göre belirgin biçimde kısaltılır.
+• Titreşim ve darbe: gres yuvarlanma yolundan daha hızlı uzaklaşır.
+#Pratik yöntem
+İlk aralığı üretici diyagramından alın. Dışarı çıkan eski gres koyu, sertleşmiş veya kirliyse aralığı kısaltın; temiz ve yumuşaksa kademeli olarak uzatın.
+?Yağlama makine çalışırken mi yapılır?|Güvenli erişim varsa çalışır durumdayken yapılması gresin dağılmasını kolaylaştırır. Koruyucular açılacaksa makine durdurulup kilitlenmelidir.
+@gres-karisabilirligi|Yağlama|Farklı gresler karıştırılır mı? Kalınlaştırıcı uyumu|gres|6205
+Kalınlaştırıcısı farklı gresler, uyumu doğrulanmadan karıştırılmamalıdır. Uyumsuz karışım yumuşayıp akabilir veya sertleşerek rulmanı yağsız bırakabilir.
+#Genel uyum eğilimi
+Karışım|Genel değerlendirme
+Lityum + lityum kompleks|Genellikle uyumlu
+Lityum + kalsiyum|Çoğunlukla uyumlu, doğrulanmalı
+Lityum + bentonit (kil)|Uyumsuz
+Lityum + poliüre|Çoğunlukla riskli, test gerekir
+PTFE/PFPE + mineral yağlı gres|Karıştırılmamalı
+#Gres değiştirme
+En güvenli yol eski gresi tamamen temizlemektir. Bu mümkün değilse yeni gresle süpürme yapılır ve ilk yağlama aralıkları kısaltılır.
+?Aynı renkteki gresler uyumlu mudur?|Hayır. Renk boyayla verilir ve kalınlaştırıcı ya da baz yağ hakkında bilgi vermez.
+@nlgi-gres-sinifi-nedir|Yağlama|NLGI gres sınıfı nedir? 0, 1, 2 ve 3 farkları|gres|6204
+NLGI numarası gresin kıvamını gösterir; numara büyüdükçe gres sertleşir. Genel rulman uygulamalarında en sık NLGI 2 kullanılır. NLGI sınıfı gresin kalitesini veya sıcaklık dayanımını göstermez.
+#Sınıflar
+NLGI|İşlenmiş penetrasyon (0,1 mm)|Tipik kullanım
+0|355–385|Merkezi yağlama, dişli kutusu
+1|310–340|Düşük sıcaklık, merkezi sistem
+2|265–295|Genel rulman yağlama
+3|220–250|Dikey mil, sızdırma riski olan yatak
+#Seçimde diğer ölçütler
+Baz yağ viskozitesi çoğu zaman kıvamdan daha belirleyicidir. Yavaş ve ağır yüklü yataklarda yüksek, hızlı yataklarda düşük viskozite aranır.
+?EP gres ne demek?|EP, aşırı basınç katkısı anlamına gelir. Ağır veya darbeli yükte yararlıdır; hafif yüklü hızlı rulmanlarda çoğunlukla gerekmez.
+@rulman-hiz-faktoru-ndm|Hesaplama|Rulman hız faktörü (n·dm) nedir, nasıl hesaplanır?|gres|6000 6205
+Hız faktörü, devir ile ortalama çapın çarpımıdır: n·dm = n · (d + D)/2. Rulman boyutlarından bağımsız olarak yuvarlanma hızını karşılaştırmayı sağlar; gres seçimi ve yağlama aralığı için temel girdidir.
+#Örnek
+25×52 mm rulman 3.000 dev/dk dönüyorsa dm = 38,5 mm ve n·dm = 115.500 olur. Bu, standart greslerin rahatça çalıştığı bir aralıktır.
+#Hız sınırını ne düşürür?
+• Temaslı conta: sürtünme nedeniyle açık tipe göre daha düşük sınır.
+• Yüksek yük ve sıcaklık.
+• Yetersiz iç boşluk veya sıkı geçme.
+?Katalogdaki devir aşılabilir mi?|Referans hız termal, sınır hız mekanik bir eşiktir. Sınır hızın üzerine üretici onayı olmadan çıkılmamalıdır.
+@rulman-isitma-sicakligi-montaj|Montaj|Rulman montajında ısıtma sıcaklığı kaç derece olmalı?|isitma|6212 22220
+Rulman genellikle mil sıcaklığının 80–90 °C üzerine, çoğu durumda yaklaşık 110 °C'ye ısıtılarak takılır. Standart rulmanlar 120–125 °C'yi aşmamalı, kapaklı rulmanlar ise 80 °C civarında tutulmalıdır.
+#Genleşme hesabı
+Δd = 0,0000115 · d · ΔT. 60 mm delik 80 °C ısıtıldığında yaklaşık 0,055 mm büyür; bu, yaygın mil geçmelerindeki sıkılığı rahatça aşar.
+#Uygulama adımları
+• İndüksiyon ısıtıcı kullanın ve işlem sonunda demanyetize edin.
+• Açık alevle ısıtmayın; bölgesel yumuşama ve çatlak oluşur.
+• Rulmanı omuza dayayın, soğurken aralık kalmaması için bastırarak tutun.
+?Rulman yağda ısıtılabilir mi?|Temiz yağ ve kontrollü sıcaklıkla mümkündür, ancak kirlenme ve yanık riski nedeniyle indüksiyon ısıtıcı tercih edilir.
+@mil-ve-yuva-toleranslari|Montaj|Rulman mil ve yuva toleransları: k6, m6, H7, J7 seçimi|isitma|6208 NU210
+Temel kural, dönen yükü taşıyan bileziğin sıkı geçirilmesidir. Mil dönüyor ve yük yönü sabitse iç bilezik sıkı (k5, m6 gibi), dış bilezik yuvaya kaygan (H7) takılır.
+#Yaygın başlangıç değerleri
+Durum|Mil|Yuva
+Hafif yük, küçük elektrik motoru|j6 – k5|H7 – J7
+Normal yük, dönen mil|k5 – m6|H7
+Ağır yük, makaralı rulman|n6 – p6|H7 – J7
+Dönen dış bilezik (makara, tekerlek)|g6 – h6|N7 – P7
+#Sıkı geçmenin yan etkisi
+İç bilezik genişledikçe çalışma boşluğu azalır. Ağır sıkı geçmede çoğunlukla C3 boşluk gerekir. Yüzey pürüzlülüğü ve silindiriklik de ölçü kadar önemlidir.
+?Rulman milde dönüyorsa yapıştırıcı çözüm müdür?|Geçici bir önlem olabilir. Kalıcı çözüm mili kaplayıp taşlamak veya değiştirmek ve doğru toleransı uygulamaktır.
+@rulman-nasil-sokulur|Montaj|Rulman nasıl sökülür? Çektirme ve güvenli sökme|isitma|6206 6308
+Rulman, sıkı geçen bileziğinden kuvvet uygulanarak sökülür. Mile sıkı takılıysa çektirme iç bileziği kavramalıdır. Kuvvet bilyalardan geçerse yuvarlanma yolunda iz oluşur ve rulman yeniden kullanılamaz.
+#Yöntem seçimi
+Durum|Uygun yöntem
+Küçük rulman, erişilebilir|Mekanik çektirme
+Büyük sıkı geçme|Hidrolik çektirme veya basınçlı yağ
+Kör yatak|Kör rulman çektirmesi
+NU tipi iç bilezik|İndüksiyon ısıtıcı
+#Güvenlik
+Çektirmeyi koruyucu örtüyle sarın, gözlük takın. Bileziğe doğrudan çekiçle vurmayın; sertleştirilmiş çelik parça fırlatabilir.
+?Sökülen rulman yeniden takılır mı?|Kuvvet yuvarlanma elemanlarından geçtiyse takılmamalıdır. Küçük rulmanlarda yenilemek çoğu zaman duruş riskinden ucuzdur.
+@rulman-ic-boslugu-olcumu|Montaj|Rulman iç boşluğu nasıl ölçülür? C2, CN, C3, C4 tablosu|kod|22212 6210
+Radyal iç boşluk, bir bileziğin diğerine göre radyal yönde yükseltilmeden hareket edebildiği toplam mesafedir. Makaralı büyük rulmanlarda sentil, bilyalı rulmanlarda komparatör düzeneği kullanılır.
+#Sabit bilyalı rulman, silindirik delik (µm)
+Delik (mm)|C2|CN|C3|C4
+18–24|0–10|5–20|13–28|20–36
+24–30|1–11|5–20|13–28|23–41
+30–40|1–11|6–20|15–33|28–46
+40–50|1–11|6–23|18–36|30–51
+50–65|1–15|8–28|23–43|38–61
+65–80|1–15|10–30|25–51|46–71
+#Sentil ile ölçüm
+Rulmanı dik tutup birkaç tur çevirin, en üstteki yüksüz makaranın üzerinden sentili geçirin. Ölçümü her iki sırada tekrarlayın. Sentili zorla çevirerek içeri sürmeyin.
+?C3 her zaman daha mı iyidir?|Hayır. Gereğinden büyük boşluk gürültüyü artırır ve yük bölgesini daraltır. Sıkı geçme veya sıcak çalışma varsa tercih edilir.
+@rulman-ariza-frekanslari-bpfo-bpfi|Arıza analizi|BPFO, BPFI, BSF ve FTF: rulman arıza frekansları hesabı|frekans|6205 6310
+Rulman arıza frekansları titreşim spektrumunda hasarın hangi parçada olduğunu gösterir. BPFO dış bilezik, BPFI iç bilezik, BSF bilye, FTF kafes frekansıdır. Hesap için bilye sayısı, bilye çapı, ortalama çap ve temas açısı gerekir.
+#Formüller
+Frekans|Formül
+BPFO|(Z/2)·fr·(1 − Dw/dm·cosα)
+BPFI|(Z/2)·fr·(1 + Dw/dm·cosα)
+BSF|(dm/2Dw)·fr·(1 − (Dw/dm·cosα)²)
+FTF|(fr/2)·(1 − Dw/dm·cosα)
+#Hızlı tahmin
+Bilye geometrisi bilinmiyorsa BPFO ≈ 0,4·Z·fr ve BPFI ≈ 0,6·Z·fr alınabilir. Gerçekte kayma nedeniyle tepe, hesaptan %1–2 sapabilir.
+?İç bilezik hasarı spektrumda nasıl görünür?|BPFI ve katlarının çevresinde mil dönüş frekansı aralığında yan bantlar görülür, çünkü hasar yük bölgesine her turda girip çıkar.
+@rulman-sesi-neden-gelir|Arıza analizi|Rulman sesi neden gelir? Sese göre olası nedenler|frekans|6203 6204
+Rulmandan gelen ses çoğunlukla yetersiz yağ, kirlenme, yuvarlanma yolu hasarı veya yanlış boşluktan kaynaklanır. Ses tek başına kesin teşhis değildir; sıcaklık ve titreşim ölçümüyle doğrulanmalıdır.
+#Sesin karakteri
+Ses|Olası neden
+Tiz, sürekli ıslık|Yağ yetersizliği, düşük boşluk
+Düzenli uğultu|Yuvarlanma yolu aşınması, elektrik oluklaşması
+Aralıklı çıtırtı|Kir veya yabancı parçacık
+Devirle artan vuruntu|Pullanma, kafes hasarı
+#İlk kontroller
+• Gres bastıktan sonra ses kısa süre azalıp geri geliyorsa hasar ilerlemiş olabilir.
+• Sesi kayış, fan ve kaplinden ayırın.
+• Önceki ölçümle karşılaştırın.
+?Ses yapan rulmanla çalışmaya devam edilir mi?|Kısa süreli çalışma ancak sıcaklık ve titreşim izlenerek, kırılmanın can güvenliği riski yaratmadığı makinelerde değerlendirilebilir. Yenisini hemen temin edin.
+@rulman-isinmasi-nedenleri|Arıza analizi|Rulman neden ısınır, kaç derece normaldir?|gres|6309 22216
+Genel makinelerde rulman sıcaklığı sıklıkla 40–80 °C arasındadır, fakat tek bir güvenli sınır yoktur. Önemli olan alışılmış değere göre ani veya sürekli artıştır.
+#Yaygın nedenler
+• Aşırı gres: yağlamadan hemen sonra yükselir, saatler içinde düşmelidir.
+• Yetersiz yağ veya yanlış viskozite.
+• Sıkı geçme yüzünden kaybolan iç boşluk.
+• Kayış gerginliği veya kaplin ayarsızlığı.
+• Temaslı conta sürtünmesi.
+#Ne zaman durdurulmalı?
+Sıcaklık kararlı hâle gelmeden artıyor, ses değişiyor veya gres akıyorsa makine güvenle durdurulup neden aranmalıdır.
+?Elle dokunarak kontrol yeterli mi?|Hayır, hem yanıltıcı hem tehlikelidir. Her seferinde aynı noktadan temaslı termometre veya termal kamerayla ölçün.
+@elektrik-akimi-rulman-hasari|Arıza analizi|Motor rulmanında elektrik akımı hasarı ve izoleli rulman|frekans|6316 6314
+Frekans inverteriyle sürülen motorlarda mil gerilimi rulman üzerinden boşalarak yuvarlanma yolunda mikro kraterler ve çamaşır tahtasına benzer oluklar yaratabilir. Çözüm akımın yolunu kesmek veya güvenli bir yola yönlendirmektir.
+#Belirtiler
+• Dış bilezikte eşit aralıklı oluklar.
+• Siyahlaşmış, yanık kokulu gres.
+• Yenilenen rulmanın kısa sürede yeniden ses yapması.
+#Önlemler
+Önlem|Etkisi
+Seramik kaplı izoleli rulman|Dolaşım akımını engeller
+Hibrit rulman (seramik bilye)|Yüksek frekanslı boşalmayı da azaltır
+Mil topraklama halkası|Akımı rulman dışından geçirir
+Doğru ekranlı kablo ve topraklama|Kaynağı zayıflatır
+?Her iki tarafa da izoleli rulman gerekir mi?|Dolaşım akımı için çoğunlukla tahrik olmayan taraf yeterlidir. Kaplinli makine ve kapasitif akım durumunda sistem ayrıca değerlendirilmelidir.
+@elektrik-motoru-rulman-secimi|Uygulama|Elektrik motoru rulmanı seçimi ve gövdeye göre tipik kodlar|omur|6204 6205 6206 6308 6309
+Küçük ve orta boy elektrik motorlarında genellikle sabit bilyalı rulman kullanılır. Kesin kod motor plakasından veya üretici listesinden alınmalıdır; aynı IEC gövdesinde markaya göre farklı rulman bulunabilir.
+#IEC gövdesine göre sık görülen kodlar
+Gövde|Tahrik tarafında sık görülen
+63|6201
+71|6202
+80|6204
+90|6205
+100|6206
+132|6208 veya 6308
+160|6309
+180|6310
+#Son ek seçimi
+Kapaklı küçük motorlarda ZZ veya 2RS, sıcak çalışan motorlarda C3 yaygındır. Eski rulmanın tüm kodunu yazın; C3 ekini atlamak boşluk kaybına yol açabilir.
+?Motor tarafı için makaralı rulman ne zaman gerekir?|Kayış kasnakla yüksek radyal yük oluşuyorsa tahrik tarafında NU tipi kullanılabilir. Hafif yükte makaralar kayabileceği için kaplinli tahrikte gereksizdir.
+@pompa-rulmani-secimi|Uygulama|Santrifüj pompa rulmanı seçimi ve sık görülen arızalar|omur|6308 7208 6310
+Santrifüj pompalarda bir yatak radyal yükü taşırken diğer yatak eksenel itmeyi karşılar. Eksenel tarafta çift sıralı veya eşleştirilmiş eğik bilyalı, radyal tarafta sabit bilyalı ya da silindirik makaralı rulman yaygındır.
+#Eksenel yük nereden gelir?
+Çark üzerindeki basınç farkı mili emişe iter. Dengeleme delikleri tıkanır veya aşınma halkası boşluğu büyürse eksenel yük artar.
+#Arıza nedenleri
+• Salmastradan sızan suyun yatağa girmesi.
+• Kavitasyon kaynaklı titreşim.
+• Boru gerilmesi ve kaplin ayarsızlığı.
+• Yağ seviyesinin yanlış olması; seviye genellikle en alt bilyenin ortasındadır.
+?Eğik bilyalı rulmanlar nasıl eşleştirilir?|Sırt sırta (O) düzen devrilme momentine karşı daha rijittir. Evrensel eşleştirilebilir (UA, UB gibi ekli) tipler kullanılmalıdır.
+@konveyor-rulmani-secimi|Uygulama|Konveyör rulmanı seçimi: rulo, tambur ve yatak|omur|6204 6305 22212
+Konveyör rulolarında genellikle 6204, 6205, 6305 ve 6306 gibi sabit bilyalı rulmanlar, tahrik tamburlarında ise bölünmüş yataklı oynak makaralı rulmanlar kullanılır. Seçimde kirlenme çoğu zaman yükten daha belirleyicidir.
+#Bölgeye göre seçim
+Bölge|Yaygın çözüm
+Taşıma rulosu|Sabit bilyalı, C3 boşluk
+Tahrik tamburu|222 serisi oynak makaralı
+Hafif bant yatağı|UC tipi yataklı rulman
+#Ömrü uzatan uygulamalar
+Labirent keçe kullanın, rulo kaynak eksenini kontrol edin ve bandı aşırı germeyin. Sıkışan rulo bandı keser ve sürtünmeyle yangın riski oluşturur.
+?Ruloda neden C3 kullanılır?|Rulo milinin eğilmesi ve gövdenin ısınması boşluğu azaltır; büyük boşluk küçük hizasızlıkları tolere etmeye yardımcı olur.
+@fan-rulmani-secimi|Uygulama|Endüstriyel fan rulmanı seçimi ve titreşim kontrolü|frekans|22216 6312
+Endüstriyel fanlarda yük çoğunlukla hafif, devir yüksektir. Küçük fanlarda yataklı bilyalı rulman, büyük fanlarda bölünmüş gövdede oynak bilyalı veya oynak makaralı rulman kullanılır.
+#Asgari yük sorunu
+Aşırı büyük seçilen makaralı rulman hafif yükte kayar ve yuvarlanma yolu sıvanır. Kaba bir eşik olarak makaralı rulmanda yük C'nin %2'sinin, bilyalı rulmanda %1'inin altına düşmemelidir.
+#Titreşim
+Kanatlarda toz birikmesi balanssızlık yaratır; bu, mil devrinde (1×) baskın titreşimle görülür. Önce kanadı temizleyin, sonra balans yapın.
+?Sıcak gaz fanında ne değişir?|Mil uzaması için bir yatak serbest bırakılır, C3 boşluk ve yüksek sıcaklığa uygun gres seçilir. Isı diski mil üzerinden iletilen sıcaklığı azaltır.
+@camasir-makinesi-rulmani|Uygulama|Çamaşır makinesi rulmanı arızası ve doğru kod bulma|kod|6203 6204 6205 6305
+Sıkma sırasında artan uğultu ve kazanda oynama, çamaşır makinesi rulmanının tipik arıza belirtileridir. Çoğu makinede 6203–6206 ve 6305 gibi iki farklı rulman ile bir keçe birlikte kullanılır; kesin kod modele göre değişir.
+#Doğru kod nasıl bulunur?
+Makinenin model numarasını (kapı içi etiketi) kontrol edin veya sökülen rulmanın üzerindeki kodu okuyun. Silinmişse iç çap, dış çap ve genişliği kumpasla ölçün.
+#Değişimde dikkat
+• Keçeyi mutlaka yenileyin; asıl neden çoğunlukla su sızmasıdır.
+• Mil burcunda aşınma varsa yeni keçe de sızdırır.
+• Elektriği ve suyu kesmeden çalışmayın.
+?Sadece ses yapan rulman değiştirilebilir mi?|Mümkündür, ancak iki rulman ve keçe aynı anda çalıştığı için birlikte değiştirilmeleri tekrar sökmeyi önler.
+@traktor-tarim-makinesi-rulmani|Uygulama|Tarım makinelerinde rulman seçimi ve sezon bakımı|gres|6206 6208
+Tarım makinelerinde rulmanın baş düşmanı toz, çamur ve yıkama suyudur. Bu nedenle çok dudaklı contalı, yataklı veya kare delikli özel tarım rulmanları tercih edilir.
+#Uygulamaya göre
+Ekipman|Yaygın tip
+Diskaro|Kare veya yuvarlak delikli, çok dudaklı contalı ünite
+Biçerdöver milleri|UC tipi yataklı rulman
+Tekerlek göbeği|Konik makaralı rulman
+#Sezon sonu
+Basınçlı suyu doğrudan contaya tutmayın. Yıkamadan sonra gresleyerek suyu dışarı itin ve makineyi kapalı alanda bekletin.
+?UC rulman yerine sabit bilyalı takılır mı?|Hayır. UC rulmanın dış yüzeyi küreseldir ve kendi gövdesinde hizalanır; silindirik dış yüzeyli rulman aynı gövdeye oturmaz.
+@takim-tezgahi-is-mili-rulmani|Uygulama|CNC iş mili rulmanı: hassasiyet, ön yük ve eşleştirme|omur|7208 7210
+CNC iş millerinde genellikle P4 veya daha iyi hassasiyette, 15° ya da 25° temas açılı eğik bilyalı rulmanlar takım hâlinde kullanılır. Ön yük rijitliği artırır, fakat ısıyı yükseltip azami devri düşürür.
+#Dizilişler
+Düzen|Özellik
+DB (sırt sırta)|Yüksek moment rijitliği
+DF (yüz yüze)|Hizasızlığa daha toleranslı
+DT (aynı yön)|Tek yönde yüksek eksenel kapasite
+#Montaj
+Rulman takımını karıştırmayın, dış bilezikteki V işaretini hizalayın. Gres miktarını üretici tablosuna göre tartın ve alıştırma çevrimini atlamayın.
+?25° açı ne zaman seçilir?|Eksenel yük ve eksenel rijitlik öncelikliyse 25°, yüksek devir öncelikliyse 15° uygundur.
+@gida-sektoru-rulmani|Uygulama|Gıda makinelerinde paslanmaz rulman ve gıda gresi|gres|6204 6205
+Yıkamaya maruz gıda hatlarında paslanmaz çelik rulman ve tesadüfi temas için H1 sınıfı gres kullanılır. Yalnızca gövdenin paslanmaz olması yeterli değildir; bilezik ve bilye malzemesi ayrıca kontrol edilmelidir.
+#Malzeme farkı
+AISI 440C sınıfı paslanmaz çelik, standart 100Cr6 çeliğe göre korozyona daha dayanıklı, ancak yük kapasitesi çoğunlukla daha düşüktür. Ürün kodunda S veya W ön ekiyle görülebilir.
+#Kontrol listesi
+• Grese ait güncel H1 belgesi.
+• Conta malzemesinin temizlik kimyasalına dayanımı.
+• Yıkama sonrası yeniden yağlama planı.
+?H1 ve H2 gres farkı nedir?|H1 gıdayla tesadüfi temas olasılığı bulunan yerlerde kullanılabilir. H2 yalnızca gıdayla temas ihtimali olmayan bölgeler içindir.
+@yuksek-sicaklik-rulmani|Uygulama|Yüksek sıcaklık rulmanı seçimi: fırın ve kurutma hatları|gres|6206 6208
+Standart rulman çeliği, gres ve NBR conta çoğunlukla 100–120 °C üzerinde sınırlayıcıdır. Daha sıcak uygulamada ısıl kararlı bilezik (S1 vb.), metal kafes, büyük iç boşluk ve uygun gres birlikte seçilmelidir.
+#Sınırlayan parçalar
+Parça|Yaklaşık sürekli sınır
+NBR conta|100 °C
+FKM conta|200 °C
+Poliamid kafes|120 °C
+Standart bilezik|120–150 °C
+PFPE gres|Türüne göre 200 °C ve üzeri
+#Tasarım notu
+Fırın arabası gibi yavaş uygulamalarda grafit kafesli veya dolgulu rulmanlar kullanılabilir. Mil uzaması için bir yatağı serbest bırakın.
+?FKM contada güvenlik riski var mı?|Evet. Yaklaşık 300 °C üzerinde, örneğin kaynak alevinde, tehlikeli gazlar çıkabilir. Yanmış contaya çıplak elle dokunulmamalıdır.
+@rulman-tipleri-karsilastirma|Seçim|Rulman çeşitleri ve kullanım alanları: karşılaştırma tablosu|omur|6205 NU206 22208 7208
+Rulmanlar yuvarlanma elemanına göre bilyalı ve makaralı olarak ayrılır. Bilyalı rulman yüksek devirde, makaralı rulman ağır yükte avantajlıdır; eğik ve konik tipler birleşik yükü, oynak tipler hizasızlığı karşılar.
+#Karşılaştırma
+Tip|Radyal yük|Eksenel yük|Hizasızlık|Devir
+Sabit bilyalı|Orta|Orta, iki yön|Düşük|Çok yüksek
+Eğik bilyalı|Orta|Yüksek, tek yön|Düşük|Yüksek
+Silindirik makaralı (NU)|Yüksek|Yok|Düşük|Yüksek
+Konik makaralı|Yüksek|Yüksek, tek yön|Düşük|Orta
+Oynak makaralı|Çok yüksek|Orta, iki yön|Yüksek|Orta
+İğneli|Yüksek|Yok|Çok düşük|Orta
+#Seçim sırası
+Önce yük yönünü, sonra devri, hizasızlığı ve yer kısıtını belirleyin. Ölçü seçimi ömür hesabından sonra yapılır.
+?En yaygın rulman tipi hangisidir?|Tek sıralı sabit bilyalı rulmandır; her iki yönde bir miktar eksenel yük taşıması ve düşük bakım ihtiyacı nedeniyle yaygındır.
+@bilyali-mi-makarali-mi|Seçim|Bilyalı mı makaralı rulman mı? Doğru seçim ölçütleri|omur|6210 NU210
+Yüksek devir, düşük sürtünme ve hafif-orta yük için bilyalı; ağır radyal yük ve darbe için makaralı rulman seçilir. Aradaki temel fark, bilyenin noktasal, makaranın çizgisel temas etmesidir.
+#Aynı ölçüde örnek
+50×90×20 mm ölçüsünde katalogdaki temsilî dinamik kapasite 6210 için 37,1 kN, NU210 için 73,5 kN'dur. NU210 yaklaşık iki kat radyal yük taşır ama eksenel yük taşımaz.
+#Makaralı seçmeden önce
+• Yük yeterli mi? Düşük yükte makaralar kayabilir.
+• Mil ve yuva aynı eksende mi? Silindirik makaralı tipler hizasızlığı az tolere eder.
+• Eksenel yükü hangi yatak taşıyacak?
+?Bilyalı yerine doğrudan makaralı takılabilir mi?|Ölçü uysa da eksenel sabitleme kaybolabilir. Yatak düzeni bütün olarak kontrol edilmeden değiştirilmemelidir.
+@sabit-ve-serbest-yatak|Seçim|Sabit ve serbest yatak düzeni nedir, nasıl kurulur?|isitma|6210 NU210 22212
+Bir mil iki yatakla taşınırken yataklardan biri mili eksenel olarak konumlandırır (sabit), diğeri ısıl uzamaya izin verir (serbest). İki yatağın da kilitlenmesi, mil ısındığında rulmanları sıkıştırır.
+#Isıl uzama örneği
+1 metre çelik mil gövdeden 40 °C sıcaksa yaklaşık 0,46 mm uzar. Bu değer çoğu rulmanın eksenel boşluğundan fazladır.
+#Serbest yatak seçenekleri
+• NU veya N tipi silindirik makaralı: hareket rulman içinde gerçekleşir.
+• Sabit bilyalı veya oynak makaralı: dış bilezik yuvada kayabilmelidir.
+• Yataklarda sabitleme halkası yalnızca sabit tarafa takılır.
+?Sabit yatak hangi tarafa konur?|Genellikle eksenel konumun önemli olduğu veya radyal yükün daha düşük olduğu tarafa yerleştirilir.
+@nu-nj-nup-n-farklari|Kodlar|NU, NJ, NUP ve N rulman arasındaki farklar|kod|NU205 NU208 NU210
+Farklar bileziklerdeki omuzlardan gelir. NU'nun iç bileziği, N'nin dış bileziği omuzsuzdur ve eksenel harekete izin verir. NJ tek yönde, NUP iki yönde mili konumlandırabilir.
+#Tablo
+Tip|Eksenel konumlama|Tipik görev
+NU|Yok|Serbest yatak
+N|Yok|Serbest yatak
+NJ|Tek yön|Tek yönde hafif eksenel yük
+NUP|İki yön|Sabit yatak
+NJ + HJ halkası|İki yön|Sabit yatak
+#Parça değişimi
+Ana ölçüleri aynı olsa bile bu tipler birbirinin yerine doğrudan geçmez. ECP, ECM gibi ekler ise iç tasarım ve kafes malzemesini gösterir.
+?NU rulmanın iç bileziği ayrı takılabilir mi?|Evet, parçalanabilir yapıdadır. Yine de farklı markanın bileziğiyle eşleştirilmemelidir.
+@oynak-makarali-rulman-kodlari|Kodlar|22212 EK C3 gibi oynak makaralı rulman kodları ne demek?|kod|22212 22216 22220
+22212 EK C3 kodunda 222 seriyi, 12 ise 12×5 = 60 mm delik çapını gösterir. E güçlendirilmiş iç tasarım, K 1:12 konik delik, C3 normalden büyük iç boşluktur.
+#Sık görülen ekler
+Ek|Anlam
+K|Konik delik 1:12
+K30|Konik delik 1:30
+W33|Dış bilezikte yağlama kanalı ve üç delik
+CC, CA, MB|Kafes ve iç tasarım
+2CS, 2RS|Contalı
+#Konik delikli tip
+K ekli rulman düz mile adaptör manşonuyla (örneğin H 312) takılır. Sıkma, iç boşluğun azalması sentille ölçülerek yapılır.
+?W33 yazmıyorsa yağ deliği yok mudur?|Markaya göre değişir. Bazı üreticiler yağlama kanalını standart kabul edip kodda belirtmez; ürün verisinden doğrulayın.
+@konik-makarali-rulman-ayari|Montaj|Konik makaralı rulman ayarı nasıl yapılır?|isitma|6206
+Konik makaralı rulmanlar çoğunlukla karşılıklı çift çalışır ve boşluk montaj sırasında somunla ayarlanır. Fazla sıkma ısınma, gevşek bırakma ise yalpalama ve darbe yaratır.
+#Genel sıralama
+• Yatağı gresleyin ve somunu döndürerek sıkın; makaralar omuza oturmalıdır.
+• Somunu gevşetip üretici talimatındaki değere getirin.
+• Komparatörle eksenel boşluğu ölçün.
+• Yeni kupilya veya emniyet pulu takın.
+#Kod bilgisi
+302, 303, 320, 322 ve 323 serileri metriktir. LM11949/10 gibi kodlar inçtir; eğik çizginin iki yanı koni ve kap parçalarını belirtir.
+?Araç tekerleğinde hangi değer kullanılır?|Yalnızca araç üreticisinin servis değeri kullanılmalıdır. Yanlış ayar tekerleğin kilitlenmesine veya ayrılmasına yol açabilir.
+@igneli-rulman-secimi|Seçim|İğneli rulman çeşitleri: HK, NK, NA ve RNA farkı|kod|6000
+İğneli rulman, küçük radyal yükseklikte yüksek yük taşır. HK ince cidarlı çakma burç, NK iç bileziksiz masif, NA iç bilezikli, RNA ise aynı ailenin iç bileziksiz tipidir.
+#Mil şartı
+İç bilezik yoksa mil yuvarlanma yolu olarak çalışır. Bu durumda mil genellikle 58–64 HRC sertlikte ve ince taşlanmış olmalıdır; yumuşak mil hızla aşınır.
+#HK montajı
+Düz ve omuzlu zımba kullanın, kuvveti işaretli sert uçtan uygulayın. Çekiçle doğrudan vurmak ince kabı bozar.
+?İğneli rulman eksenel yük taşır mı?|Radyal iğneli rulman taşımaz. Eksenel yük için AXK gibi eksenel iğneli kafes ya da birleşik tip gerekir.
+@eksenel-rulman-secimi|Seçim|Eksenel (bilyalı) rulman seçimi ve montaj yönü|omur|7208
+Eksenel bilyalı rulman yalnızca mil doğrultusundaki yükü taşır; radyal yük için ayrıca radyal rulman gerekir. 511, 512 ve 513 serileri tek yönlüdür ve artan kesitle daha yüksek kapasite sunar.
+#Hangi bilezik mile takılır?
+İç çapı biraz küçük olan mil bileziğidir ve mile oturur. Çapı büyük olan yuva bileziği mile değmemelidir. Ters montaj sürtünme ve ısınma yaratır.
+#Asgari yük
+Yüksek devirde bilyalar merkezkaç kuvvetiyle kayabilir. Rulman boşta çalışacaksa yayla ön yük verilmesi değerlendirilmelidir.
+?Çift yönlü yük için hangi tip gerekir?|522 gibi çift yönlü eksenel rulman veya karşılıklı eğik bilyalı rulman düzeni kullanılabilir.
+@yatakli-rulman-ucp-ucf-ucfl|Kodlar|UCP, UCF, UCFL ve UCT yatak farkları|kod|6205 6206
+Harfler gövde biçimini, sayı mil ölçüsünü verir. UCP ayaklı, UCF kare flanşlı, UCFL iki delikli oval flanşlı, UCT gergi yatağıdır. UCP205, 25 mm mil için UC205 rulmanlı ayaklı yataktır.
+#Ölçü okuma
+Kod sonu|Mil çapı
+204|20 mm
+205|25 mm
+206|30 mm
+208|40 mm
+210|50 mm
+#Sabitleme yöntemleri
+UC setuskur vidalı, UK konik delikli ve manşonlu, HC/NA tipi ise eksantrik bileziklidir. Sık yön değiştiren veya titreşimli millerde manşonlu bağlantı daha güvenlidir.
+?Yatak gövdesi ile rulman farklı marka olabilir mi?|Ölçüler çoğunlukla uyumludur, ancak küresel yüzey toleransı ve yağ deliği konumu değişebilir; doğrulamadan eşleştirmeyin.
+@sn-snl-yatak-secimi|Seçim|SNL bölünmüş rulman yatağı seçimi ve parça listesi|isitma|22212 22216 22220
+SNL tipi bölünmüş yatakta sipariş yalnızca gövdeden oluşmaz; rulman, adaptör manşonu, conta ve sabitleme halkaları da belirtilmelidir. SNL 512-610, 60 mm adaptörlü veya buna karşılık gelen rulman düzenleri için kullanılan bir gövde örneğidir.
+#Parça listesi
+• Gövde ve bağlantı cıvataları
+• Konik delikli rulman (K)
+• Adaptör manşonu
+• İki adet conta, kör uçta kapak
+• Sabit yatak için sabitleme halkaları
+#Sahada dikkat
+Üst ve alt gövde birlikte işlenir; başka gövdenin kapağıyla değiştirilmemelidir. Oturma yüzeyinin düzgünlüğü yuvanın yuvarlaklığını doğrudan etkiler.
+?Adaptör manşonunda mil çapı rulman deliğiyle aynı mı?|Hayır. 22212 K rulmanın deliği 60 mm iken H 312 manşonla 55 mm mile takılır.
+@lineer-rulman-lm-lme-farki|Lineer|LM ve LME lineer rulman farkı, mil seçimi|kod|6000
+LM Asya metrik, LME Avrupa metrik ölçü serisidir ve aynı mil çapında dış ölçüler farklıdır. 20 mm milde LM20UU 32×42 mm, LME20UU ise 32×45 mm ölçüsündedir.
+#Örnek ölçüler
+Mil|LM (D×L)|LME (D×L)
+8|15×24|16×25
+12|21×30|22×32
+16|28×37|26×36
+20|32×42|32×45
+25|40×59|40×58
+#Mil
+Lineer bilyalı rulman sertleştirilmiş ve taşlanmış mil ister. Yumuşak veya kromsuz sıradan mil üzerinde kısa sürede iz oluşur. UU eki iki taraf contayı, OP açık tipi gösterir.
+?Lineer rulman dönme hareketi için uygun mudur?|Hayır. Standart tip yalnızca doğrusal hareket içindir; birleşik hareket için özel döner-lineer tipler gerekir.
+@vidali-mil-secimi|Lineer|Vidalı mil seçimi: hatve, devir ve tahrik momenti|guc|7202
+Vidalı milde hız = hatve × devir bağıntısıyla bulunur. 1605 kodlu milde çap 16 mm, hatve 5 mm'dir; 1.000 dev/dk için ilerleme 5 m/dk olur.
+#Tahrik momenti
+T = F · P / (2π · η). 1.000 N yük, 5 mm hatve ve 0,9 verim için yaklaşık 0,88 Nm gerekir. İvmelenme ve ön yük momenti buna eklenir.
+#Kontrol edilecek sınırlar
+• Kritik devir: uzun ve ince milde titreşim sınırıdır.
+• Burkulma: basma yükünde yataklama biçimine bağlıdır.
+• Hassasiyet: taşlanmış miller ovalanmışa göre daha düşük hata sınıfı sunar.
+?Vidalı mil kendini kilitler mi?|Hayır. Verimi yüksek olduğu için dikey eksende yük geri kayabilir; frenli motor veya ayrı fren gerekir.
+@v-kayis-olcusu-nasil-bulunur|Güç aktarım|V kayış ölçüsü nasıl bulunur? Profil ve boy|kayis|6205
+V kayış siparişinde profil ve boy birlikte gerekir. Üst genişlik profili, kayış boyu ise kullanılan ölçü türünü (Lp, Li veya La) belirtir. Silinmiş kodda genişliği kumpasla, boyu kasnak merkezlerinden hesaplayarak bulun.
+#Klasik profiller
+Profil|Üst genişlik × yükseklik (mm)
+Z / 10|10×6
+A / 13|13×8
+B / 17|17×11
+C / 22|22×14
+SPZ|9,7×8
+SPA|12,7×10
+SPB|16,3×13
+#Boy formülü
+L = 2a + 1,57·(D1 + D2) + (D2 − D1)²/(4a). Burada a merkez mesafesi, D1 ve D2 kasnak çaplarıdır.
+?Çoklu kayışta tek kayış değiştirilir mi?|Hayır. Uzamış eski kayışlarla yeni kayış yükü eşit paylaşmaz; takım olarak değiştirilmelidir.
+@kasnak-devir-hesabi|Güç aktarım|Kasnak devir hesabı nasıl yapılır?|kayis|6206
+Kayış kaymasını ihmal edersek n1·D1 = n2·D2 bağıntısı geçerlidir. 1.450 dev/dk motorda 100 mm kasnak, 250 mm kasnağı 580 dev/dk döndürür.
+#Çevirme oranı ve moment
+Oran i = D2/D1 = n1/n2'dir. Devir düşerken moment, kayıplar hariç aynı oranda artar.
+#Kayış hızını kontrol edin
+v = π·D·n/60.000 (m/s). 100 mm kasnakta 1.450 dev/dk için hız yaklaşık 7,6 m/s olur. Döküm kasnaklarda izin verilen hız sınırına uyulmalıdır.
+#Rulmana etkisi
+Küçük kasnak, aynı gücü iletmek için daha büyük kayış kuvveti ve dolayısıyla daha yüksek rulman yükü oluşturur.
+?V kayışta dış çap mı kullanılır?|Hassas hesapta etken (pitch) çap kullanılır. Dış çapla yapılan hesap küçük kasnaklarda belirgin hata verebilir.
+@triger-kayis-secimi|Güç aktarım|Triger kayış seçimi: HTD, T ve GT profil farkı|kayis|6204
+Triger kayışta profil, hatve, diş sayısı ve genişlik birlikte belirtilir. 800-8M-30 kodu 800 mm boy, 8 mm hatve ve 30 mm genişliği ifade eder; diş sayısı 100'dür.
+#Profiller
+Profil|Diş biçimi|Kullanım
+T, AT|Trapez|Konumlama, taşıma
+HTD (3M, 5M, 8M, 14M)|Yuvarlak|Güç aktarımı
+GT, STD|Geliştirilmiş eğrisel|Yüksek güç, düşük boşluk
+XL, L, H|İnç trapez|Eski ve genel makineler
+#Uyum
+Hatvesi aynı olsa da farklı profil kasnakta çalıştırılmamalıdır. Diş atlama genellikle düşük gerginlik, diş kırılması ise aşırı yük veya kavrayan diş sayısının azlığını gösterir.
+?Triger kayış yağlanır mı?|Hayır. Yağ, kauçuk kayışı şişirip yapışma tabakasını zayıflatabilir.
+@zincir-secimi-08b-10b|Güç aktarım|Makaralı zincir ölçüleri: 08B, 10B, 12B ve ANSI farkı|kayis|6205
+Zincir kodundaki B harfi Avrupa (ISO 606 B), A harfi ANSI serisini gösterir. 08B ve 08A aynı 12,7 mm hatvede olsa da makara çapı ve iç genişlik farklıdır; dişlileri karıştırılmamalıdır.
+#Avrupa serisi
+Kod|Hatve (mm)|İç genişlik (mm)|Makara çapı (mm)
+06B|9,525|5,72|6,35
+08B|12,7|7,75|8,51
+10B|15,875|9,65|10,16
+12B|19,05|11,68|12,07
+16B|25,4|17,02|15,88
+#Değişim zamanı
+Zincir uzaması %2–3'e ulaştığında genellikle değiştirilir. Aşınmış dişliye yeni zincir takmak zinciri hızla tüketir.
+?08B-1 sonundaki 1 nedir?|Sıra sayısıdır: -1 tek, -2 çift, -3 üç sıralı zinciri belirtir.
+@kaplin-secimi-ve-ayari|Güç aktarım|Kaplin seçimi, moment hesabı ve ayar sınırları|guc|6308
+Kaplin momenti T = 9550 · P / n ile bulunur ve servis faktörüyle çarpılır. 7,5 kW, 1.450 dev/dk motorda nominal moment 49,4 Nm; 1,5 servis faktörüyle seçim momenti yaklaşık 74 Nm olur.
+#Tipler
+Tip|Öne çıkan özellik
+Elastomer yıldız|Darbe sönümleme, kolay bakım
+Dişli|Yüksek moment, yağlama ister
+Lamelli|Boşluksuz, yağlamasız
+Körüklü|Servo ve hassas konumlama
+#Ayar
+Kaplinin izin verdiği kaçıklık, rulman için uygun ayar anlamına gelmez. Mil ayarını lazerle veya komparatörle kaplin sınırının çok altında tutun; termal uzamayı hesaba katın.
+?Ayarsızlık titreşimde nasıl görünür?|Çoğu zaman mil devrinin iki katında (2×) ve eksenel yönde artış görülür; kesin teşhis için faz ölçümü gerekir.
+@motor-gucu-moment-hesabi|Hesaplama|Motor gücü, devir ve moment hesabı (kW – Nm)|guc|6206
+Dönme momenti T = 9550 · P / n formülüyle bulunur; T Nm, P kW, n dev/dk'dır. 2,2 kW ve 1.420 dev/dk için moment yaklaşık 14,8 Nm'dir.
+#Redüktörden sonra
+Çıkış momenti = motor momenti × oran × verim. Oran 20 ve verim 0,9 ise 14,8 Nm yaklaşık 266 Nm olur.
+#Mil ucu kuvveti
+Kasnak veya dişlide çevresel kuvvet F = 2000·T/D (N, mm) ile bulunur. Kayış gerginliği nedeniyle rulmana gelen yük bundan büyüktür; V kayışta kabaca 1,5–2,5 katı alınır.
+?HP nasıl kW'a çevrilir?|Metrik beygir için 0,7355 ile çarpılır. 10 HP yaklaşık 7,4 kW eder; standart motor gücü 7,5 kW olarak geçer.
+@yag-kecesi-olcu-ve-malzeme|Sızdırmazlık|Yağ keçesi ölçüsü ve malzemesi: NBR, FKM, TC tipi|kod|6205
+Yağ keçesi mil çapı × yuva çapı × genişlik sırasıyla yazılır; örneğin 25×47×7. TC tipi kauçuk kaplı, yaylı ve ek toz dudaklı keçedir.
+#Malzeme
+Malzeme|Yaklaşık sıcaklık|Kullanım
+NBR|−30 / +100 °C|Mineral yağ, gres
+HNBR|−30 / +150 °C|Daha sıcak yağ
+FKM|−20 / +200 °C|Sıcaklık, yüksek hız
+PTFE|−60 / +200 °C ve üzeri|Kimyasal, kuru çalışma
+#Montaj
+Yaylı dudak sızdırmaz tutulacak yağa bakar. Dudağı yağlayın, kama kanalını bantla örtün. Milde iz varsa keçeyi farklı derinliğe oturtun veya mil tamir burcu kullanın.
+?Aynı ölçüde geniş keçe takılır mı?|Yuva derinliği uygunsa olabilir, ancak dudak milin aşınmış bölgesine denk gelmemeli ve tahliye deliği kapanmamalıdır.
+@o-ring-olcusu-nasil-alinir|Sızdırmazlık|O-ring ölçüsü nasıl alınır? Sıkışma ve malzeme|kod|6204
+O-ring iç çap × kesit kalınlığıyla tanımlanır. Kullanılmış halka ezilmiş veya uzamış olabileceği için mümkünse kanal ölçülmelidir.
+#Sıkışma
+Statik uygulamada kesitin yaklaşık %15–25'i, hareketli uygulamada %10–16'sı kadar sıkışma yaygın başlangıç değeridir. İç çapta gerilme genellikle %5'in altında tutulur.
+#Malzeme
+• NBR: mineral yağ ve yakıt.
+• EPDM: su, buhar ve fren hidroliği; mineral yağda kullanılmaz.
+• FKM: sıcak yağ ve birçok kimyasal.
+• Silikon: geniş sıcaklık, düşük mekanik dayanım.
+?EPDM ile NBR gözle ayırt edilir mi?|Güvenilir biçimde edilemez; ikisi de siyah olabilir. Malzemesi bilinmeyen halkayı kullanmayın.
+@segman-olcusu-din-471-472|Sızdırmazlık|Segman ölçüleri: DIN 471 mil ve DIN 472 delik farkı|kod|6205 6206
+DIN 471 mile dıştan, DIN 472 deliğe içten takılan segmandır. Sipariş nominal mil veya delik çapına göre verilir; serbest hâldeki ölçü nominalden farklıdır.
+#Rulmanla eşleştirme
+6205 rulman için 25 mm mile DIN 471-25, 52 mm yuvaya DIN 472-52 segman kullanılır. Keskin kenarlı yuvada rulman pahına tam dayanma kontrol edilmelidir.
+#Montaj
+Segmanı gerektiğinden fazla açmayın, keskin kenarını yük karşı tarafına getirin ve gözlük takın. Kalıcı deforme olan segman yeniden kullanılmaz.
+?NR rulmandaki segman aynı mıdır?|Hayır. NR ekli rulmanda segman dış bilezikteki kanala takılır ve rulmanla uyumlu ayrı ölçüsü vardır.
+@rulman-markalari-son-ek-karsiligi|Kodlar|SKF, FAG, NSK, NTN rulman ekleri karşılık tablosu|kod|6205 6206 6308
+Aynı temel numara markalar arasında aynı ana ölçüyü verir, fakat kapak ve kafes ekleri değişir. SKF 2RSH, FAG 2HRS, NSK DDU ve NTN LLU genel olarak iki tarafı temaslı contalı rulmanları anlatır.
+#Karşılıklar
+Özellik|SKF|FAG|NSK|NTN
+İki taraf temaslı conta|2RSH / 2RS1|2HRS / 2RSR|DDU|LLU
+İki taraf metal kapak|2Z|2Z / 2ZR|ZZ|ZZ
+C3 boşluk|C3|C3|C3|C3
+Poliamid kafes|TN9|TVP|T1X vb.|T2
+#Muadil onayı
+Kapak, boşluk ve ölçünün yanında devir sınırını, yük kapasitesini ve gresin sıcaklık aralığını karşılaştırın. Tablo genel bir karşılıktır, birebir eşdeğerlik belgesi değildir.
+?Muadil rulman kalitesiz mi demektir?|Hayır. Muadil, ölçü ve özellik bakımından yerine geçebilen üründür; kalite üretici ve seriye göre değişir.
+@sahte-rulman-nasil-anlasilir|Satın alma|Sahte rulman nasıl anlaşılır? Kontrol adımları|kod|6205 22216
+Sahte rulmanı yalnızca kutuya bakarak kesin ayırt etmek zordur. En güvenilir yol, yetkili tedarik zinciri ve üreticinin doğrulama uygulaması ya da teknik servisidir.
+#Şüphe uyandıran işaretler
+• Piyasanın çok altında fiyat ve belirsiz kaynak.
+• Kutu ile rulman üzerindeki kodun uyuşmaması.
+• Silinebilen, düzensiz veya taşlanmış yüzeye yapılmış markalama.
+• Farklı parti ürünlerinde aynı seri kodu.
+#Satın alırken isteyin
+Faturada tam ürün kodu ve marka, gerektiğinde menşe ve uygunluk belgesi bulunmalıdır. Şüpheli ürünü takmayın; ambalajıyla saklayıp üreticiye doğrulatın.
+?Karekod doğruysa ürün kesin orijinal midir?|Tek başına yetmez, çünkü kod kopyalanabilir. Doğrulama sonucunu tedarik kaynağıyla birlikte değerlendirin.
+@rulman-teklifi-isterken|Satın alma|Rulman teklifi isterken hangi bilgiler yazılmalı?|kod|6205 6308
+Hızlı ve doğru teklif için tam ürün kodu, adet, marka tercihi ve muadil kabul edip etmediğiniz yeterlidir. Kod bilinmiyorsa iç çap, dış çap, genişlik, kapak tipi ve kullanım yeri yazılmalıdır.
+#Örnek talep
+Bilgi|Örnek
+Kod|6205-2RS C3
+Adet|20
+Marka|SKF; FAG kabul edilir
+Kullanım|Konveyör rulosu, tozlu ortam
+Teslim|İl ve istenen tarih
+#Teklifleri karşılaştırma
+Marka, son ek, KDV, teslim süresi ve nakliye aynı koşulda olmalıdır. C3 ile standart boşluğu aynı ürün gibi karşılaştırmayın.
+?Kod silinmişse fotoğraf yeterli olur mu?|Fotoğraf tipin anlaşılmasına yardım eder, ancak kumpasla alınmış üç ölçü de gereklidir.
+@rulman-ne-zaman-degistirilmeli|Bakım|Rulman ne zaman değiştirilmeli? Karar tablosu|frekans|6308 22212
+Rulman, ölçülen titreşim ve sıcaklık artışı, görünür hasar veya planlı bakım ömrü esas alınarak değiştirilir. Yalnızca çalışma saatine bakmak sağlam rulmanı erken, hasarlıyı geç değiştirmeye yol açabilir.
+#Karar tablosu
+Bulgu|Yaklaşım
+Pullanma, çatlak, renk değişimi|Hemen değiştir
+Titreşim eğilimi artıyor|Parçayı temin et, duruş planla
+Yalnızca kirli gres|Temizle, yağla, yeniden ölç
+Sökerken yük bilyeden geçti|Yeniden kullanma
+#Kök nedeni kaydedin
+Eski rulmanı atmadan fotoğraflayın, yük izini ve gresi inceleyin. Neden giderilmezse yenisi de aynı sürede bozulur.
+?İki yatak birlikte mi değiştirilir?|Aynı sökme işçiliğini paylaşıyor ve benzer sürede çalışmışlarsa birlikte değiştirmek çoğunlukla ekonomiktir.
+@kritik-yedek-rulman-stogu|Bakım|Kritik yedek rulman stoğu nasıl belirlenir?|omur|22216 6312
+Stokta tutulacak rulman; duruş maliyeti, temin süresi, arıza olasılığı ve ortak kullanım sayısına göre belirlenir. Ucuz ama hattı durduran bir rulman, pahalı fakat yedekli bir rulmandan daha kritik olabilir.
+#Sınıflandırma
+Sınıf|Örnek|Yaklaşım
+A|Tek hat, uzun temin|En az bir takım stok
+B|Ortak motor rulmanı|Min–maks stok
+C|Kolay bulunan|Gerektiğinde satın alma
+#Yeniden sipariş noktası
+Temin süresindeki ortalama tüketim + emniyet stoğu. Ayda 4 adet kullanılan, 2 haftada gelen ve emniyeti 2 olan ürün için seviye 4 adettir.
+#Depolama
+Orijinal ambalajda, yatık, kuru ve titreşimsiz saklayın. İlk giren ilk çıkar.
+?Keçe ve manşon da stoklanmalı mı?|Evet. Rulman hazır olsa bile keçe, emniyet pulu veya manşon eksikliği duruşu uzatır.
