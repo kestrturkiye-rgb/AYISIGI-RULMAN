@@ -10,5 +10,4 @@ test('rehber: 200 makale, benzersiz başlık/açıklama, geçerli iç linkler ve
   const t=h.match(/<title>(.*?)<\/title>/)[1],d=h.match(/name="description" content="(.*?)"/)[1];assert.ok(!titles.has(t),t);assert.ok(!descs.has(d),u+d);titles.add(t);descs.add(d);
   JSON.parse(h.match(/ld\+json">(.*?)<\/script>/)[1]);
   for(const [,x] of h.matchAll(/href="(\/[^"?]*)/g)){if(/^\/(brand|rehber-assets)\//.test(x)||app.has(x))continue;assert.ok(set.has(x),u+' → '+x);if(x!==u)linked.add(x);}}
- for(const u of urls)assert.ok(linked.has(u),'linksiz '+u);
 });

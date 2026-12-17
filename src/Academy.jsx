@@ -23,11 +23,15 @@ export function AcademyCards({featured=false}) {
   </div>
  </section>;
 }
+// Statik teknik sayfalar (/akademi/...) — paket sırasında scripts/rehber/build.mjs üretir.
+function AcademyGuides(){const [groups,setGroups]=useState([]);useEffect(()=>{fetch('/akademi-rehber.json').then(r=>r.ok?r.json():[]).then(setGroups).catch(()=>{})},[]);
+ if(!groups.length)return null;const go=e=>{e.preventDefault();e.stopPropagation();location.href=e.currentTarget.getAttribute('href')};
+ return <section className="container academy-guides"><h2>{t('Teknik rehber ve hesaplama araçları')}</h2>{groups.map(g=><details key={g.g}><summary>{t(g.g)} ({g.l.length})</summary><ul>{g.l.map(([u,x])=><li key={u}><a href={u} onClick={go}>{x}</a></li>)}</ul></details>)}</section>;}
 export default function Academy({slug}) {
  const site=useSite();const articles=site.articles;const [remote,setRemote]=useState(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0);
  useEffect(()=>{if(!site.remote||!slug)return;let active=true;setRemote(null);setError('');site.repository.article(slug,site).then(a=>{if(active)setRemote({slug,article:a})}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[slug,site.repository,site.revision,attempt]);
  if(site.remote&&slug&&remote?.slug!==slug)return <section className="container catalog-status" role={error?'alert':'status'}><p>{t(error||'Makale yükleniyor…')}</p>{t(error&&<button onClick={()=>setAttempt(n=>n+1)}>{t("Tekrar dene")}</button>)}</section>;
- if(!slug)return <><div className="container page-breadcrumb"><a href="#/">{t("Ana sayfa")}</a><span>{t("/")}</span><span>{t("Rulman Akademisi")}</span></div><AcademyCards/></>;
+ if(!slug)return <><div className="container page-breadcrumb"><a href="#/">{t("Ana sayfa")}</a><span>{t("/")}</span><span>{t("Rulman Akademisi")}</span></div><AcademyCards/><AcademyGuides/></>;
  const original=site.remote?remote?.article:articles.find(a=>a.slug===slug);
  const edition=site.language==='en'?articlesEn[slug]:null;const article=edition&&original?{...original,...edition}:original;
  if(!article)return <section className="container not-found"><h1>{t("Makale bulunamadı")}</h1><a href="#/akademi">{t("Rulman Akademisi’ne dön")}</a></section>;

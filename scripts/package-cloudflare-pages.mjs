@@ -40,4 +40,6 @@ await writeFile(to('dist/_headers'),'/*\n'+Object.entries(security).map(([k,v])=
 await writeFile(to('dist/_routes.json'),JSON.stringify({version:1,include:['/api/*','/sitemap*'],exclude:[]},null,1)+'\n');
 // robots.txt artık tüm alan adlarında aynı (tek asıl adres).
 await writeFile(to('dist/robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /hesabim\nDisallow: /teklif\nDisallow: /en/hesabim\nDisallow: /en/teklif\nSitemap: '+SEO_ORIGIN+'/sitemap.xml\nSitemap: '+SEO_ORIGIN+'/rehber-sitemap.xml\n');
+// Eski rehber adresleri (17 Aralık) Akademi altına taşındı.
+await writeFile(to('dist/_redirects'),'/rehber /akademi 301\n/rehber/* /akademi/:splat 301\n/araclar /akademi 301\n/araclar/* /akademi/:splat 301\n');
 console.log('Cloudflare Pages paketi hazır: '+out);
