@@ -1,0 +1,542 @@
+@rulman-omru-nasil-hesaplanir|Calculation|How is bearing life calculated? L10 formula and example|omur|6205 6305
+Basic rating life is calculated with L10 = (C/P)^p, in millions of revolutions. C is the dynamic load rating and P is the equivalent load; p is 3 for ball bearings and 10/3 for roller bearings. To convert to hours, multiply the result by 1,000,000/(60·n).
+#Example calculation
+A 6205 with C = 14.8 kN under a load of P = 1.5 kN achieves (14.8/1.5)³ ≈ 961 million revolutions. At 1,500 rpm that is about 10,700 hours.
+#How do load and speed affect life?
+Change|Ball bearing life
+Load is halved|Increases 8 times
+Load increases by 20%|Decreases by about 42%
+Speed doubles|Halves in hours
+#What L10 does not guarantee
+L10 is the life that 90% of bearings running under the same conditions are expected to reach; it does not predict the life of a single bearing. Contamination, an insufficient lubricant film and mounting errors can bring actual life far below the calculation. ISO 281 defines the a_ISO modification factor for these effects.
+?How many hours should L10h be?|It depends on the application. A few thousand hours may be enough for intermittently operating household appliances, while continuously running industrial machines usually target tens of thousands of hours.
+@esdeger-dinamik-yuk-hesabi|Calculation|How is the equivalent dynamic load (P) calculated?|esdeger|6206 7208
+Equivalent dynamic load is found with P = X·Fr + Y·Fa. Fr is the radial load and Fa is the axial load; the X and Y factors are taken from the manufacturer's catalog according to bearing type and the Fa/Fr ratio. If the axial load is small, P = Fr is assumed.
+#Factors for deep groove ball bearings
+The Fa/C0 ratio determines the limit value e. If Fa/Fr ≤ e, then X=1, Y=0; if Fa/Fr > e, then X=0.56 and Y is taken from the table below.
+Fa/C0|e|Y
+0.014|0.19|2.30
+0.028|0.22|1.99
+0.056|0.26|1.71
+0.11|0.30|1.45
+0.17|0.34|1.31
+0.28|0.38|1.15
+0.42|0.42|1.04
+0.56|0.44|1.00
+#Example
+Consider a 6206 bearing with C0 = 11.26 kN, Fr = 2 kN and Fa = 1.2 kN. For Fa/C0 ≈ 0.107, e ≈ 0.30; Fa/Fr = 0.6 exceeds it. P = 0.56·2 + 1.46·1.2 ≈ 2.9 kN.
+?What if P comes out smaller than Fr?|For a deep groove ball bearing, P is not taken smaller than Fr; in that case P = Fr is used.
+@statik-yuk-guvenligi-s0|Calculation|What is the static safety factor s0 and what should it be?|omur|6210 22210
+The static safety factor s0 = C0/P0 shows whether a bearing can carry load without permanent indentation when stationary, rotating very slowly or subjected to shock.
+#Approximate target values
+Operating condition|Ball|Roller
+Smooth, vibration-free|0.5–1|1–1.5
+Normal|1–1.5|1.5–3
+Shock loaded|1.5 and above|3 and above
+High quietness requirement|2|3
+#When is it checked?
+For crane hooks, turntables, weighing scales and machines that stand idle for long periods, a life calculation alone is not enough. The exact lower limit should be taken from the relevant manufacturer's catalog.
+?What is the difference between C and C0?|C is used in the fatigue life calculation of a rotating bearing, while C0 is used in the permanent deformation check of a stationary or very slowly rotating bearing.
+@rulman-gres-miktari-hesaplama|Lubrication|How many grams of grease should be filled into a bearing? Calculation method|gres|6208 22212
+A commonly used approach for periodic relubrication is G = 0.005 · D · B. D is the outside diameter (mm), B is the width (mm) and G is the grease quantity in grams. For example, a bearing measuring 80×18 mm needs about 7.2 grams.
+#Why is excess grease harmful?
+When the bearing is completely filled, the grease is churned continuously, temperature rises and the oil separates. At first fill the internal free space of the bearing is filled, while the empty volume of the housing is generally left at 30–50%.
+#Grease gun dose
+The number of grams the pump delivers per stroke varies by model. Weighing ten strokes and dividing by ten is the most reliable method in the field.
+?Can a sealed bearing be greased?|No. 2RS and ZZ bearings are greased at the factory and are normally not relubricated.
+@rulman-yaglama-araligi|Lubrication|What determines the bearing relubrication interval?|gres|6310 22216
+The relubrication interval is determined by bearing type, the n·dm speed value, load, temperature and contamination. Manufacturer diagrams generally use 70 °C as the reference; for every 15 °C above it the interval is halved.
+#Conditions that shorten the interval
+• Vertical shaft: the interval is roughly halved.
+• Dust, water or steam: significantly shortened depending on the condition of the grease in the field.
+• Vibration and shock: grease moves away from the raceway faster.
+#Practical method
+Take the initial interval from the manufacturer's diagram. If the old grease coming out is dark, hardened or dirty, shorten the interval; if it is clean and soft, extend it gradually.
+?Is lubrication done while the machine is running?|If safe access is available, lubricating while running makes it easier for the grease to distribute. If guards must be opened, the machine must be stopped and locked out.
+@gres-karisabilirligi|Lubrication|Can different greases be mixed? Thickener compatibility|gres|6205
+Greases with different thickeners should not be mixed without verifying compatibility. An incompatible mixture may soften and run out, or harden and leave the bearing without lubricant.
+#General compatibility tendency
+Mixture|General assessment
+Lithium + lithium complex|Generally compatible
+Lithium + calcium|Mostly compatible, should be verified
+Lithium + bentonite (clay)|Incompatible
+Lithium + polyurea|Mostly risky, testing required
+PTFE/PFPE + mineral oil grease|Must not be mixed
+#Changing grease
+The safest way is to remove the old grease completely. If that is not possible, purge with the new grease and shorten the first relubrication intervals.
+?Are greases of the same color compatible?|No. Color comes from dye and says nothing about the thickener or base oil.
+@nlgi-gres-sinifi-nedir|Lubrication|What is the NLGI grease grade? Differences between 0, 1, 2 and 3|gres|6204
+The NLGI number indicates grease consistency; the higher the number, the stiffer the grease. NLGI 2 is the most common in general bearing applications. The NLGI grade does not indicate grease quality or temperature resistance.
+#Grades
+NLGI|Worked penetration (0.1 mm)|Typical use
+0|355–385|Centralized lubrication, gearbox
+1|310–340|Low temperature, centralized system
+2|265–295|General bearing lubrication
+3|220–250|Vertical shaft, bearings with leakage risk
+#Other selection criteria
+Base oil viscosity is often more decisive than consistency. High viscosity is sought for slow and heavily loaded bearings, low viscosity for fast ones.
+?What does EP grease mean?|EP stands for extreme pressure additive. It is useful under heavy or shock loads; it is often unnecessary for lightly loaded high-speed bearings.
+@rulman-hiz-faktoru-ndm|Calculation|What is the bearing speed factor (n·dm) and how is it calculated?|gres|6000 6205
+The speed factor is the product of speed and mean diameter: n·dm = n · (d + D)/2. It allows comparing rolling speed independent of bearing size; it is a basic input for grease selection and relubrication interval.
+#Example
+If a 25×52 mm bearing rotates at 3,000 rpm, dm = 38.5 mm and n·dm = 115,500. This is a range in which standard greases operate comfortably.
+#What lowers the speed limit?
+• Contact seal: lower limit than the open type because of friction.
+• High load and temperature.
+• Insufficient internal clearance or tight fit.
+?Can the catalog speed be exceeded?|The reference speed is a thermal threshold and the limiting speed is a mechanical one. The limiting speed must not be exceeded without manufacturer approval.
+@rulman-isitma-sicakligi-montaj|Mounting|What temperature should a bearing be heated to for mounting?|isitma|6212 22220
+A bearing is generally mounted after heating it 80–90 °C above the shaft temperature, in most cases to about 110 °C. Standard bearings should not exceed 120–125 °C, while sealed bearings should be kept at around 80 °C.
+#Expansion calculation
+Δd = 0.0000115 · d · ΔT. A 60 mm bore heated by 80 °C grows by about 0.055 mm; this comfortably exceeds the interference of common shaft fits.
+#Application steps
+• Use an induction heater and demagnetize after the process.
+• Do not heat with an open flame; local softening and cracks occur.
+• Seat the bearing against the shoulder and hold it pressed while cooling so that no gap remains.
+?Can a bearing be heated in oil?|It is possible with clean oil and controlled temperature, but an induction heater is preferred because of contamination and burn risk.
+@mil-ve-yuva-toleranslari|Mounting|Bearing shaft and housing tolerances: choosing k6, m6, H7, J7|isitma|6208 NU210
+The basic rule is that the ring carrying the rotating load gets the tight fit. If the shaft rotates and the load direction is fixed, the inner ring is fitted tight (k5, m6, etc.) and the outer ring is fitted loose in the housing (H7).
+#Common starting values
+Condition|Shaft|Housing
+Light load, small electric motor|j6 – k5|H7 – J7
+Normal load, rotating shaft|k5 – m6|H7
+Heavy load, roller bearing|n6 – p6|H7 – J7
+Rotating outer ring (roller, wheel)|g6 – h6|N7 – P7
+#Side effect of a tight fit
+As the inner ring expands, the operating clearance decreases. With a heavy interference fit, C3 clearance is usually required. Surface roughness and cylindricity are as important as the dimension.
+?Is adhesive a solution if the bearing spins on the shaft?|It can be a temporary measure. The permanent solution is to plate and grind or replace the shaft and apply the correct tolerance.
+@rulman-nasil-sokulur|Mounting|How is a bearing removed? Pullers and safe dismounting|isitma|6206 6308
+A bearing is removed by applying force on the ring that has the tight fit. If it is fitted tight on the shaft, the puller must grip the inner ring. If the force passes through the balls, the raceway is marked and the bearing cannot be reused.
+#Choosing the method
+Condition|Suitable method
+Small bearing, accessible|Mechanical puller
+Large interference fit|Hydraulic puller or oil injection
+Blind bearing|Blind bearing puller
+NU type inner ring|Induction heater
+#Safety
+Wrap the puller with a protective cover and wear goggles. Do not strike the ring directly with a hammer; a hardened steel fragment can fly off.
+?Can a removed bearing be refitted?|It should not be refitted if the force has passed through the rolling elements. For small bearings, replacing is often cheaper than the risk of downtime.
+@rulman-ic-boslugu-olcumu|Mounting|How is bearing internal clearance measured? C2, CN, C3, C4 table|kod|22212 6210
+Radial internal clearance is the total distance by which one ring can move radially relative to the other without being lifted. A feeler gauge is used on large roller bearings and a dial gauge setup on ball bearings.
+#Deep groove ball bearing, cylindrical bore (µm)
+Bore (mm)|C2|CN|C3|C4
+18–24|0–10|5–20|13–28|20–36
+24–30|1–11|5–20|13–28|23–41
+30–40|1–11|6–20|15–33|28–46
+40–50|1–11|6–23|18–36|30–51
+50–65|1–15|8–28|23–43|38–61
+65–80|1–15|10–30|25–51|46–71
+#Measuring with a feeler gauge
+Hold the bearing upright, rotate it a few turns, and pass the feeler gauge over the topmost unloaded roller. Repeat the measurement on both rows. Do not force the gauge in by twisting it.
+?Is C3 always better?|No. Excessive clearance increases noise and narrows the load zone. It is preferred when there is a tight fit or hot operation.
+@rulman-ariza-frekanslari-bpfo-bpfi|Failure analysis|BPFO, BPFI, BSF and FTF: calculating bearing fault frequencies|frekans|6205 6310
+Bearing fault frequencies show in the vibration spectrum which component is damaged. BPFO is the outer ring, BPFI the inner ring, BSF the ball and FTF the cage frequency. The calculation requires the number of balls, ball diameter, pitch diameter and contact angle.
+#Formulas
+Frequency|Formula
+BPFO|(Z/2)·fr·(1 − Dw/dm·cosα)
+BPFI|(Z/2)·fr·(1 + Dw/dm·cosα)
+BSF|(dm/2Dw)·fr·(1 − (Dw/dm·cosα)²)
+FTF|(fr/2)·(1 − Dw/dm·cosα)
+#Quick estimate
+If the ball geometry is unknown, BPFO ≈ 0.4·Z·fr and BPFI ≈ 0.6·Z·fr can be used. In practice the peak may deviate 1–2% from the calculation because of slip.
+?How does inner ring damage appear in the spectrum?|Sidebands at the shaft rotation frequency spacing appear around BPFI and its harmonics, because the damage enters and leaves the load zone on every revolution.
+@rulman-sesi-neden-gelir|Failure analysis|Why does a bearing make noise? Possible causes by sound|frekans|6203 6204
+Noise from a bearing is mostly caused by insufficient lubricant, contamination, raceway damage or incorrect clearance. Noise alone is not a definitive diagnosis; it should be verified with temperature and vibration measurements.
+#Character of the sound
+Sound|Possible cause
+High-pitched, continuous whistle|Lack of lubricant, low clearance
+Regular rumble|Raceway wear, electrical fluting
+Intermittent crackle|Dirt or foreign particles
+Knocking that increases with speed|Spalling, cage damage
+#Initial checks
+• If the noise decreases briefly after greasing and then returns, the damage may have progressed.
+• Separate the noise from the belt, fan and coupling.
+• Compare with the previous measurement.
+?Can you keep running with a noisy bearing?|Short-term operation can be considered only with temperature and vibration monitoring, on machines where a failure does not pose a safety risk. Obtain a replacement immediately.
+@rulman-isinmasi-nedenleri|Failure analysis|Why does a bearing overheat and what temperature is normal?|gres|6309 22216
+In general machinery, bearing temperature is often between 40–80 °C, but there is no single safe limit. What matters is a sudden or continuous rise relative to the usual value.
+#Common causes
+• Excess grease: rises immediately after lubrication and should drop within hours.
+• Insufficient oil or wrong viscosity.
+• Internal clearance lost due to a tight fit.
+• Belt tension or coupling misalignment.
+• Contact seal friction.
+#When should it be stopped?
+If the temperature keeps rising without stabilizing, the noise changes or grease leaks out, the machine should be stopped safely and the cause investigated.
+?Is checking by touch enough?|No, it is both misleading and dangerous. Measure from the same point each time with a contact thermometer or a thermal camera.
+@elektrik-akimi-rulman-hasari|Failure analysis|Electric current damage in motor bearings and insulated bearings|frekans|6316 6314
+In motors driven by a frequency inverter, shaft voltage can discharge through the bearing and create micro craters and washboard-like flutes in the raceway. The solution is to block the current path or divert it to a safe path.
+#Symptoms
+• Evenly spaced flutes on the outer ring.
+• Blackened grease with a burnt smell.
+• A replaced bearing becoming noisy again in a short time.
+#Countermeasures
+Measure|Effect
+Ceramic-coated insulated bearing|Blocks circulating current
+Hybrid bearing (ceramic balls)|Also reduces high-frequency discharge
+Shaft grounding ring|Routes current around the bearing
+Properly shielded cable and grounding|Weakens the source
+?Are insulated bearings needed on both sides?|For circulating current, the non-drive end is usually sufficient. In coupled machines and in the case of capacitive current, the system should be evaluated separately.
+@elektrik-motoru-rulman-secimi|Application|Electric motor bearing selection and typical codes by frame size|omur|6204 6205 6206 6308 6309
+Deep groove ball bearings are generally used in small and medium electric motors. The exact code should be taken from the motor nameplate or the manufacturer's list; the same IEC frame may have different bearings depending on the brand.
+#Common codes by IEC frame
+Frame|Common on the drive end
+63|6201
+71|6202
+80|6204
+90|6205
+100|6206
+132|6208 or 6308
+160|6309
+180|6310
+#Suffix selection
+ZZ or 2RS is common in small sealed motors, and C3 in motors running hot. Write down the full code of the old bearing; omitting the C3 suffix can lead to loss of clearance.
+?When is a roller bearing needed on the motor side?|If a belt and pulley create a high radial load, an NU type can be used on the drive end. It is unnecessary in coupled drives with light loads because the rollers may skid.
+@pompa-rulmani-secimi|Application|Centrifugal pump bearing selection and common failures|omur|6308 7208 6310
+In centrifugal pumps, one bearing carries the radial load while the other takes the axial thrust. A double-row or paired angular contact ball bearing on the thrust side and a deep groove ball or cylindrical roller bearing on the radial side are common.
+#Where does the axial load come from?
+The pressure difference on the impeller pushes the shaft toward the suction side. Axial load increases if balancing holes clog or the wear ring clearance grows.
+#Causes of failure
+• Water leaking from the packing getting into the bearing.
+• Vibration caused by cavitation.
+• Pipe strain and coupling misalignment.
+• Wrong oil level; the level is usually at the middle of the lowest ball.
+?How are angular contact ball bearings paired?|The back-to-back (O) arrangement is stiffer against tilting moments. Universally matchable types (with suffixes such as UA, UB) should be used.
+@konveyor-rulmani-secimi|Application|Conveyor bearing selection: idler, drum and bearing|omur|6204 6305 22212
+Deep groove ball bearings such as 6204, 6205, 6305 and 6306 are generally used in conveyor idlers, and spherical roller bearings in split housings in drive drums. In selection, contamination is often more decisive than load.
+#Selection by location
+Location|Common solution
+Carrying idler|Deep groove ball bearing, C3 clearance
+Drive drum|222 series spherical roller bearing
+Light belt bearing|UC type bearing unit
+#Practices that extend life
+Use labyrinth seals, check the idler weld alignment and do not over-tension the belt. A seized idler cuts the belt and creates a fire risk through friction.
+?Why is C3 used in the idler?|Shaft bending and housing heating reduce the clearance; larger clearance helps tolerate small misalignments.
+@fan-rulmani-secimi|Application|Industrial fan bearing selection and vibration check|frekans|22216 6312
+In industrial fans, the load is mostly light and the speed high. Bearing units with ball bearings are used in small fans, and self-aligning ball or spherical roller bearings in split housings in large fans.
+#Minimum load problem
+A roller bearing selected too large skids under light load and smears the raceway. As a rough threshold, the load should not fall below 2% of C for roller bearings and 1% for ball bearings.
+#Vibration
+Dust buildup on the blades creates imbalance; this shows up as dominant vibration at shaft speed (1×). First clean the blade, then balance.
+?What changes in a hot gas fan?|One bearing is left free for shaft expansion, and C3 clearance and a grease suitable for high temperature are selected. A heat slinger reduces the temperature conducted through the shaft.
+@camasir-makinesi-rulmani|Application|Washing machine bearing failure and finding the right code|kod|6203 6204 6205 6305
+Increasing rumble during spin and play in the drum are typical symptoms of washing machine bearing failure. Most machines use two different bearings, such as 6203–6206 and 6305, together with a seal; the exact code varies by model.
+#How to find the right code
+Check the machine's model number (label inside the door) or read the code on the removed bearing. If it is worn off, measure the bore, outside diameter and width with a caliper.
+#Care during replacement
+• Always replace the seal; the root cause is mostly water leakage.
+• If the shaft sleeve is worn, the new seal will leak too.
+• Do not work without disconnecting power and water.
+?Can only the noisy bearing be replaced?|It is possible, but since both bearings and the seal work at the same time, replacing them together avoids disassembling again.
+@traktor-tarim-makinesi-rulmani|Application|Bearing selection in agricultural machinery and seasonal maintenance|gres|6206 6208
+In agricultural machinery the main enemies of bearings are dust, mud and wash water. For this reason multi-lip sealed bearing units or special agricultural bearings with square bores are preferred.
+#By application
+Equipment|Common type
+Disc harrow|Square or round bore, multi-lip sealed unit
+Combine harvester shafts|UC type bearing unit
+Wheel hub|Tapered roller bearing
+#End of season
+Do not aim pressurized water directly at the seal. After washing, grease to push the water out and store the machine in a covered area.
+?Can a deep groove ball bearing be fitted instead of a UC bearing?|No. The outer surface of a UC bearing is spherical and aligns itself in its own housing; a bearing with a cylindrical outer surface does not seat in the same housing.
+@takim-tezgahi-is-mili-rulmani|Application|CNC spindle bearing: precision, preload and matching|omur|7208 7210
+CNC spindles generally use angular contact ball bearings of P4 or better precision, with 15° or 25° contact angle, in sets. Preload increases stiffness but raises heat and lowers maximum speed.
+#Arrangements
+Arrangement|Characteristic
+DB (back to back)|High moment stiffness
+DF (face to face)|More tolerant of misalignment
+DT (tandem)|High axial capacity in one direction
+#Mounting
+Do not mix bearing sets; align the V mark on the outer rings. Weigh the grease quantity according to the manufacturer's table and do not skip the run-in cycle.
+?When is the 25° angle chosen?|25° is suitable if axial load and axial stiffness are the priority, and 15° if high speed is the priority.
+@gida-sektoru-rulmani|Application|Stainless steel bearings and food-grade grease in food machinery|gres|6204 6205
+In food lines exposed to washdown, stainless steel bearings and H1 class grease for incidental contact are used. A stainless housing alone is not enough; the ring and ball material must be checked separately.
+#Material difference
+AISI 440C class stainless steel is more corrosion resistant than standard 100Cr6 steel, but its load capacity is often lower. It may appear with an S or W prefix in the product code.
+#Checklist
+• Current H1 certificate for the grease.
+• Resistance of the seal material to cleaning chemicals.
+• Relubrication plan after washdown.
+?What is the difference between H1 and H2 grease?|H1 can be used where incidental contact with food is possible. H2 is only for areas where there is no possibility of food contact.
+@yuksek-sicaklik-rulmani|Application|High-temperature bearing selection: ovens and drying lines|gres|6206 6208
+Standard bearing steel, grease and NBR seals are often limiting above 100–120 °C. For hotter applications, a heat-stabilized ring (S1, etc.), metal cage, large internal clearance and a suitable grease must be selected together.
+#Limiting components
+Component|Approximate continuous limit
+NBR seal|100 °C
+FKM seal|200 °C
+Polyamide cage|120 °C
+Standard ring|120–150 °C
+PFPE grease|200 °C and above depending on type
+#Design note
+In slow applications such as oven cars, bearings with graphite cages or solid-lubricant-filled bearings can be used. Leave one bearing free for shaft expansion.
+?Is there a safety risk with FKM seals?|Yes. Above about 300 °C, for example in a welding flame, hazardous gases can be released. A burnt seal must not be touched with bare hands.
+@rulman-tipleri-karsilastirma|Selection|Bearing types and applications: comparison table|omur|6205 NU206 22208 7208
+Bearings are divided into ball and roller types by rolling element. Ball bearings are advantageous at high speed and roller bearings under heavy load; angular contact and tapered types handle combined loads, and self-aligning types handle misalignment.
+#Comparison
+Type|Radial load|Axial load|Misalignment|Speed
+Deep groove ball|Medium|Medium, both directions|Low|Very high
+Angular contact ball|Medium|High, one direction|Low|High
+Cylindrical roller (NU)|High|None|Low|High
+Tapered roller|High|High, one direction|Low|Medium
+Spherical roller|Very high|Medium, both directions|High|Medium
+Needle roller|High|None|Very low|Medium
+#Selection order
+First determine the load direction, then speed, misalignment and space constraint. Size selection is done after the life calculation.
+?What is the most common bearing type?|The single-row deep groove ball bearing; it is common because it carries some axial load in both directions and requires little maintenance.
+@bilyali-mi-makarali-mi|Selection|Ball or roller bearing? Correct selection criteria|omur|6210 NU210
+Ball bearings are chosen for high speed, low friction and light-to-medium load; roller bearings for heavy radial load and shock. The basic difference is that the ball makes point contact and the roller makes line contact.
+#Example with the same dimensions
+For a size of 50×90×20 mm, the representative catalog dynamic capacity is 37.1 kN for the 6210 and 73.5 kN for the NU210. The NU210 carries about twice the radial load but no axial load.
+#Before choosing a roller bearing
+• Is the load sufficient? Rollers may skid under low load.
+• Are the shaft and housing coaxial? Cylindrical roller types tolerate little misalignment.
+• Which bearing will carry the axial load?
+?Can a roller bearing be fitted directly in place of a ball bearing?|Even if the size fits, axial location may be lost. The bearing arrangement should not be changed without checking it as a whole.
+@sabit-ve-serbest-yatak|Selection|What is a locating and non-locating bearing arrangement and how is it set up?|isitma|6210 NU210 22212
+When a shaft is supported by two bearings, one bearing locates the shaft axially (locating) and the other allows thermal expansion (non-locating). Locking both bearings squeezes the bearings when the shaft heats up.
+#Thermal expansion example
+A 1 meter steel shaft that is 40 °C warmer than the housing expands about 0.46 mm. This is more than the axial clearance of most bearings.
+#Non-locating bearing options
+• NU or N type cylindrical roller: movement takes place inside the bearing.
+• Deep groove ball or spherical roller: the outer ring must be able to slide in the housing.
+• In bearing units, the locking ring is fitted only on the locating side.
+?Which side does the locating bearing go on?|It is generally placed on the side where axial position is important or where the radial load is lower.
+@nu-nj-nup-n-farklari|Codes|Differences between NU, NJ, NUP and N bearings|kod|NU205 NU208 NU210
+The differences come from the shoulders on the rings. The inner ring of the NU and the outer ring of the N have no shoulders and allow axial movement. The NJ can locate the shaft in one direction and the NUP in both directions.
+#Table
+Type|Axial location|Typical duty
+NU|None|Non-locating bearing
+N|None|Non-locating bearing
+NJ|One direction|Light axial load in one direction
+NUP|Both directions|Locating bearing
+NJ + HJ ring|Both directions|Locating bearing
+#Interchanging parts
+Even if their main dimensions are the same, these types are not directly interchangeable. Suffixes such as ECP and ECM indicate internal design and cage material.
+?Can the inner ring of an NU bearing be fitted separately?|Yes, it is a separable design. Still, it should not be paired with a ring from a different brand.
+@oynak-makarali-rulman-kodlari|Codes|What do spherical roller bearing codes such as 22212 EK C3 mean?|kod|22212 22216 22220
+In the code 22212 EK C3, 222 denotes the series and 12 the bore diameter of 12×5 = 60 mm. E is the reinforced internal design, K is the 1:12 tapered bore, and C3 is internal clearance larger than normal.
+#Common suffixes
+Suffix|Meaning
+K|1:12 tapered bore
+K30|1:30 tapered bore
+W33|Lubrication groove and three holes in the outer ring
+CC, CA, MB|Cage and internal design
+2CS, 2RS|Sealed
+#Tapered bore type
+A bearing with the K suffix is mounted on a plain shaft with an adapter sleeve (for example H 312). Tightening is done by measuring the reduction in internal clearance with a feeler gauge.
+?If W33 is not written, does it mean there is no oil hole?|It varies by brand. Some manufacturers consider the lubrication groove standard and do not state it in the code; verify from the product data.
+@konik-makarali-rulman-ayari|Mounting|How is a tapered roller bearing adjusted?|isitma|6206
+Tapered roller bearings mostly work in opposed pairs and the clearance is adjusted with a nut during mounting. Over-tightening causes overheating and leaving it loose causes wobble and impact.
+#General sequence
+• Grease the bearing and tighten by turning the nut; the rollers must seat against the rib.
+• Loosen the nut and set it to the value in the manufacturer's instructions.
+• Measure the axial clearance with a dial gauge.
+• Fit a new cotter pin or lock washer.
+#Code information
+The 302, 303, 320, 322 and 323 series are metric. Codes such as LM11949/10 are inch; the two sides of the slash denote the cone and cup parts.
+?Which value is used on a vehicle wheel?|Only the vehicle manufacturer's service value should be used. Incorrect adjustment can cause the wheel to lock or come off.
+@igneli-rulman-secimi|Selection|Needle roller bearing types: HK, NK, NA and RNA differences|kod|6000
+A needle roller bearing carries a high load with a small radial height. HK is a thin-walled drawn cup, NK is a solid type without inner ring, NA has an inner ring, and RNA is the type of the same family without an inner ring.
+#Shaft requirement
+If there is no inner ring, the shaft acts as the raceway. In this case the shaft should generally be 58–64 HRC hardness and finely ground; a soft shaft wears quickly.
+#HK mounting
+Use a flat, shouldered drift and apply the force from the marked hard end. Striking directly with a hammer distorts the thin cup.
+?Does a needle roller bearing carry axial load?|A radial needle roller bearing does not. For axial load, an axial needle roller cage such as AXK or a combined type is required.
+@eksenel-rulman-secimi|Selection|Thrust (ball) bearing selection and mounting direction|omur|7208
+A thrust ball bearing carries only load in the shaft direction; a separate radial bearing is needed for radial load. The 511, 512 and 513 series are single-direction and offer higher capacity with increasing cross-section.
+#Which ring goes on the shaft?
+The ring with the slightly smaller bore is the shaft washer and sits on the shaft. The larger-diameter housing washer must not touch the shaft. Reverse mounting creates friction and heat.
+#Minimum load
+At high speed the balls may skid due to centrifugal force. If the bearing will run unloaded, spring preload should be considered.
+?Which type is needed for loads in both directions?|A double-direction thrust bearing such as 522 or an opposed angular contact ball bearing arrangement can be used.
+@yatakli-rulman-ucp-ucf-ucfl|Codes|Differences between UCP, UCF, UCFL and UCT bearing units|kod|6205 6206
+The letters give the housing shape and the number gives the shaft size. UCP is a pillow block, UCF a square flange, UCFL a two-bolt oval flange, and UCT a take-up unit. UCP205 is a pillow block with UC205 bearing for a 25 mm shaft.
+#Reading the size
+Code ending|Shaft diameter
+204|20 mm
+205|25 mm
+206|30 mm
+208|40 mm
+210|50 mm
+#Locking methods
+UC has set screws, UK has a tapered bore with sleeve, and the HC/NA type has an eccentric collar. A sleeve connection is safer on shafts that frequently change direction or vibrate.
+?Can the housing and bearing be from different brands?|Dimensions are mostly compatible, but spherical surface tolerance and grease hole position may differ; do not pair them without verification.
+@sn-snl-yatak-secimi|Selection|SNL split plummer block selection and parts list|isitma|22212 22216 22220
+With an SNL type split housing, the order does not consist only of the housing; the bearing, adapter sleeve, seals and locating rings must also be specified. SNL 512-610 is an example of a housing used for 60 mm adapter or corresponding bearing arrangements.
+#Parts list
+• Housing and mounting bolts
+• Tapered bore bearing (K)
+• Adapter sleeve
+• Two seals, end cover at the blind end
+• Locating rings for the locating bearing
+#Points to watch in the field
+The upper and lower housing halves are machined together; do not swap them with the cap of another housing. The flatness of the seating surface directly affects the roundness of the bore.
+?Is the shaft diameter in the adapter sleeve the same as the bearing bore?|No. While the bore of the 22212 K bearing is 60 mm, it is mounted on a 55 mm shaft with the H 312 sleeve.
+@lineer-rulman-lm-lme-farki|Linear|Difference between LM and LME linear bearings, shaft selection|kod|6000
+LM is the Asian metric and LME the European metric size series, and their outside dimensions differ for the same shaft diameter. On a 20 mm shaft, the LM20UU measures 32×42 mm and the LME20UU 32×45 mm.
+#Example dimensions
+Shaft|LM (D×L)|LME (D×L)
+8|15×24|16×25
+12|21×30|22×32
+16|28×37|26×36
+20|32×42|32×45
+25|40×59|40×58
+#Shaft
+A linear ball bearing requires a hardened and ground shaft. Marks form quickly on a soft or unplated ordinary shaft. The UU suffix indicates seals on both sides and OP indicates the open type.
+?Is a linear bearing suitable for rotary motion?|No. The standard type is for linear motion only; special rotary-linear types are needed for combined motion.
+@vidali-mil-secimi|Linear|Lead screw selection: pitch, speed and drive torque|guc|7202
+For a lead screw, speed = pitch × rotational speed. For a 1605 screw, the diameter is 16 mm and the pitch 5 mm; at 1,000 rpm the feed is 5 m/min.
+#Drive torque
+T = F · P / (2π · η). For 1,000 N load, 5 mm pitch and 0.9 efficiency, about 0.88 Nm is required. Acceleration and preload torque are added to this.
+#Limits to check
+• Critical speed: the vibration limit on long and slender screws.
+• Buckling: under compressive load, depends on the support arrangement.
+• Accuracy: ground screws offer a lower error class than rolled screws.
+?Is a lead screw self-locking?|No. Because its efficiency is high, the load can back-drive on a vertical axis; a brake motor or separate brake is needed.
+@v-kayis-olcusu-nasil-bulunur|Power transmission|How to find the V-belt size? Profile and length|kayis|6205
+Both profile and length are needed when ordering a V-belt. The top width gives the profile, and the belt length states the measurement type used (Lp, Li or La). For a worn-off code, find the width with a caliper and the length by calculating from the pulley centers.
+#Classic profiles
+Profile|Top width × height (mm)
+Z / 10|10×6
+A / 13|13×8
+B / 17|17×11
+C / 22|22×14
+SPZ|9.7×8
+SPA|12.7×10
+SPB|16.3×13
+#Length formula
+L = 2a + 1.57·(D1 + D2) + (D2 − D1)²/(4a). Here a is the center distance and D1 and D2 are the pulley diameters.
+?Can a single belt be replaced in a multi-belt drive?|No. Stretched old belts and a new belt do not share the load equally; they must be replaced as a set.
+@kasnak-devir-hesabi|Power transmission|How is pulley speed calculated?|kayis|6206
+If belt slip is neglected, n1·D1 = n2·D2 holds. On a 1,450 rpm motor, a 100 mm pulley drives a 250 mm pulley at 580 rpm.
+#Ratio and torque
+The ratio is i = D2/D1 = n1/n2. As speed falls, torque rises by the same ratio, losses excluded.
+#Check the belt speed
+v = π·D·n/60,000 (m/s). For a 100 mm pulley at 1,450 rpm the speed is about 7.6 m/s. The permissible speed limit of cast pulleys must be observed.
+#Effect on the bearing
+A small pulley produces a larger belt force to transmit the same power and therefore a higher bearing load.
+?Is the outside diameter used for V-belts?|In precise calculations the effective (pitch) diameter is used. A calculation made with the outside diameter can give a noticeable error on small pulleys.
+@triger-kayis-secimi|Power transmission|Timing belt selection: HTD, T and GT profile differences|kayis|6204
+For a timing belt, profile, pitch, number of teeth and width are specified together. The code 800-8M-30 means 800 mm length, 8 mm pitch and 30 mm width; the number of teeth is 100.
+#Profiles
+Profile|Tooth shape|Use
+T, AT|Trapezoidal|Positioning, conveying
+HTD (3M, 5M, 8M, 14M)|Round|Power transmission
+GT, STD|Modified curvilinear|High power, low backlash
+XL, L, H|Inch trapezoidal|Older and general machinery
+#Compatibility
+Even with the same pitch, a belt must not be run on a pulley of a different profile. Tooth skipping generally indicates low tension, and tooth breakage indicates overload or too few teeth in mesh.
+?Is a timing belt lubricated?|No. Oil can swell the rubber belt and weaken the bonding layer.
+@zincir-secimi-08b-10b|Power transmission|Roller chain sizes: 08B, 10B, 12B and the ANSI difference|kayis|6205
+The letter B in a chain code indicates the European (ISO 606 B) series and A indicates the ANSI series. Although 08B and 08A have the same 12.7 mm pitch, the roller diameter and inner width differ; their sprockets must not be mixed.
+#European series
+Code|Pitch (mm)|Inner width (mm)|Roller diameter (mm)
+06B|9.525|5.72|6.35
+08B|12.7|7.75|8.51
+10B|15.875|9.65|10.16
+12B|19.05|11.68|12.07
+16B|25.4|17.02|15.88
+#Replacement time
+A chain is generally replaced when elongation reaches 2–3%. Fitting a new chain on a worn sprocket consumes the chain quickly.
+?What is the 1 at the end of 08B-1?|It is the number of strands: -1 denotes a single, -2 a double and -3 a triple strand chain.
+@kaplin-secimi-ve-ayari|Power transmission|Coupling selection, torque calculation and alignment limits|guc|6308
+Coupling torque is found with T = 9550 · P / n and multiplied by the service factor. For a 7.5 kW, 1,450 rpm motor the nominal torque is 49.4 Nm; with a service factor of 1.5, the selection torque is about 74 Nm.
+#Types
+Type|Key feature
+Elastomer jaw|Shock damping, easy maintenance
+Gear|High torque, requires lubrication
+Disc|Backlash-free, lubrication-free
+Bellows|Servo and precise positioning
+#Alignment
+The misalignment a coupling allows does not mean suitable alignment for the bearing. Keep shaft alignment well below the coupling limit with a laser or dial gauge; account for thermal growth.
+?How does misalignment appear in vibration?|An increase at twice the shaft speed (2×) and in the axial direction is often seen; phase measurement is needed for a definitive diagnosis.
+@motor-gucu-moment-hesabi|Calculation|Motor power, speed and torque calculation (kW – Nm)|guc|6206
+Torque is found with T = 9550 · P / n; T is in Nm, P in kW and n in rpm. For 2.2 kW and 1,420 rpm the torque is about 14.8 Nm.
+#After the gearbox
+Output torque = motor torque × ratio × efficiency. If the ratio is 20 and efficiency 0.9, 14.8 Nm becomes about 266 Nm.
+#Shaft end force
+The tangential force on a pulley or gear is found with F = 2000·T/D (N, mm). The load on the bearing is larger than this because of belt tension; for a V-belt roughly 1.5–2.5 times is taken.
+?How is HP converted to kW?|For metric horsepower, multiply by 0.7355. 10 HP is about 7.4 kW; the standard motor power is given as 7.5 kW.
+@yag-kecesi-olcu-ve-malzeme|Sealing|Oil seal size and material: NBR, FKM, TC type|kod|6205
+Oil seal dimensions are written in the order shaft diameter × housing diameter × width; for example 25×47×7. The TC type is a rubber-covered seal with a spring and an additional dust lip.
+#Material
+Material|Approximate temperature|Use
+NBR|−30 / +100 °C|Mineral oil, grease
+HNBR|−30 / +150 °C|Hotter oil
+FKM|−20 / +200 °C|Temperature, high speed
+PTFE|−60 / +200 °C and above|Chemicals, dry running
+#Mounting
+The spring-loaded lip faces the oil to be sealed. Lubricate the lip and cover the keyway with tape. If the shaft has a wear mark, seat the seal at a different depth or use a shaft repair sleeve.
+?Can a wider seal of the same size be fitted?|It can if the housing depth is suitable, but the lip must not coincide with the worn area of the shaft and the drain hole must not be blocked.
+@o-ring-olcusu-nasil-alinir|Sealing|How to measure an O-ring? Squeeze and material|kod|6204
+An O-ring is defined by inside diameter × cross-section thickness. Since a used ring may be flattened or stretched, the groove should be measured if possible.
+#Squeeze
+Squeeze of about 15–25% of the cross-section in static applications and 10–16% in dynamic applications is a common starting value. Stretch on the inside diameter is generally kept below 5%.
+#Material
+• NBR: mineral oil and fuel.
+• EPDM: water, steam and brake fluid; not used in mineral oil.
+• FKM: hot oil and many chemicals.
+• Silicone: wide temperature range, low mechanical strength.
+?Can EPDM and NBR be told apart by eye?|Not reliably; both can be black. Do not use a ring of unknown material.
+@segman-olcusu-din-471-472|Sealing|Retaining ring sizes: DIN 471 shaft and DIN 472 bore difference|kod|6205 6206
+DIN 471 is a retaining ring fitted externally on a shaft and DIN 472 is fitted internally in a bore. The order is placed according to the nominal shaft or bore diameter; the free-state dimension differs from nominal.
+#Matching with the bearing
+For a 6205 bearing, DIN 471-25 is used on the 25 mm shaft and DIN 472-52 in the 52 mm housing. In a groove with a sharp edge, check that the bearing chamfer seats fully.
+#Mounting
+Do not open the ring more than necessary, position the sharp edge away from the load side and wear goggles. A permanently deformed retaining ring is not reused.
+?Is the ring on an NR bearing the same?|No. On a bearing with the NR suffix, the retaining ring fits in a groove in the outer ring and has a separate size compatible with the bearing.
+@rulman-markalari-son-ek-karsiligi|Codes|SKF, FAG, NSK, NTN bearing suffix cross-reference table|kod|6205 6206 6308
+The same basic number gives the same main dimensions across brands, but shield and cage suffixes change. SKF 2RSH, FAG 2HRS, NSK DDU and NTN LLU generally describe bearings with contact seals on both sides.
+#Equivalents
+Feature|SKF|FAG|NSK|NTN
+Contact seal on both sides|2RSH / 2RS1|2HRS / 2RSR|DDU|LLU
+Metal shield on both sides|2Z|2Z / 2ZR|ZZ|ZZ
+C3 clearance|C3|C3|C3|C3
+Polyamide cage|TN9|TVP|T1X etc.|T2
+#Approving an equivalent
+In addition to shield, clearance and size, compare the speed limit, load capacity and grease temperature range. The table is a general cross-reference, not a document of exact equivalence.
+?Does an equivalent bearing mean poor quality?|No. An equivalent is a product that can replace in terms of size and specification; quality varies by manufacturer and series.
+@sahte-rulman-nasil-anlasilir|Purchasing|How to spot a counterfeit bearing? Inspection steps|kod|6205 22216
+It is difficult to tell a counterfeit bearing for certain by looking at the box alone. The most reliable way is an authorized supply chain and the manufacturer's verification app or technical service.
+#Warning signs
+• A price far below the market and an unclear source.
+• A mismatch between the code on the box and on the bearing.
+• Markings that can be wiped off, uneven, or made on a ground surface.
+• The same serial code on products from different batches.
+#What to request when buying
+The invoice should state the exact product code and brand, and where necessary a certificate of origin and conformity. Do not fit a suspicious product; keep it with its packaging and have the manufacturer verify it.
+?If the QR code checks out, is the product definitely genuine?|Not on its own, because codes can be copied. Evaluate the verification result together with the supply source.
+@rulman-teklifi-isterken|Purchasing|What information should be included when requesting a bearing quote?|kod|6205 6308
+For a fast and accurate quote, the full product code, quantity, brand preference and whether you accept equivalents are enough. If the code is unknown, write the bore, outside diameter, width, seal type and place of use.
+#Example request
+Information|Example
+Code|6205-2RS C3
+Quantity|20
+Brand|SKF; FAG acceptable
+Application|Conveyor idler, dusty environment
+Delivery|City and requested date
+#Comparing quotes
+Brand, suffix, VAT, delivery time and freight must be on the same basis. Do not compare C3 and standard clearance as if they were the same product.
+?Is a photo enough if the code is worn off?|A photo helps identify the type, but three measurements taken with a caliper are also required.
+@rulman-ne-zaman-degistirilmeli|Maintenance|When should a bearing be replaced? Decision table|frekans|6308 22212
+A bearing is replaced based on measured vibration and temperature rise, visible damage or planned maintenance life. Looking at operating hours alone can lead to replacing a sound bearing early and a damaged one late.
+#Decision table
+Finding|Approach
+Spalling, cracks, discoloration|Replace immediately
+Vibration trend rising|Obtain the part, plan downtime
+Only dirty grease|Clean, lubricate, re-measure
+Load passed through the ball during removal|Do not reuse
+#Record the root cause
+Photograph the old bearing before discarding it and examine the load marks and grease. If the cause is not eliminated, the new one will fail in the same time.
+?Are both bearings replaced together?|If they share the same dismounting labor and have run for a similar time, replacing them together is usually economical.
+@kritik-yedek-rulman-stogu|Maintenance|How is critical spare bearing stock determined?|omur|22216 6312
+The bearings to keep in stock are determined by downtime cost, lead time, failure probability and the number of common uses. A cheap bearing that stops the line can be more critical than an expensive but redundant one.
+#Classification
+Class|Example|Approach
+A|Single line, long lead time|At least one set in stock
+B|Common motor bearing|Min–max stock
+C|Easily available|Purchase when needed
+#Reorder point
+Average consumption during lead time + safety stock. For an item used at 4 per month, arriving in 2 weeks, with a safety stock of 2, the level is 4 units.
+#Storage
+Store in original packaging, flat, dry and free from vibration. First in, first out.
+?Should seals and sleeves also be stocked?|Yes. Even if the bearing is ready, a missing seal, lock washer or sleeve prolongs downtime.

@@ -1,5 +1,5 @@
 import {articlesEn} from './i18n/articles-en.js';
-import {translate as t} from './i18n/core.js';
+import {translate as t,getLanguage} from './i18n/core.js';
 import {publicHref} from './seo/urls.js';
 import {RelatedResources} from './seo/CatalogGuide';
 import React, {useState,useEffect} from 'react';
@@ -14,7 +14,8 @@ const imageUrl=path=>path?publicAssetPath(path,import.meta.env.BASE_URL):undefin
 export function AcademyCards({featured=false}) {
  const site=useSite();const articles=site.articles;const content=site.home.find(s=>s.kind==='academy')?.content;
  const [category,setCategory]=useState('Tümü'),[guides,setGuides]=useState([]),[limit,setLimit]=useState(24),[query,setQuery]=useState('');
- useEffect(()=>{if(featured)return;fetch('/akademi-rehber.json').then(r=>r.ok?r.json():[]).then(list=>setGuides(list.map(g=>({slug:g.u,href:g.u,static:true,title:g.t,category:g.c,description:g.d,minutes:g.m,image:g.i,alt:g.a})))).catch(()=>{})},[featured]);
+ const guideLang=getLanguage();
+ useEffect(()=>{if(featured)return;fetch(guideLang==='en'?'/akademi-rehber.en.json':'/akademi-rehber.json').then(r=>r.ok?r.json():[]).then(list=>setGuides(list.map(g=>({slug:g.u,href:g.u,static:true,title:g.t,category:g.c,description:g.d,minutes:g.m,image:g.i,alt:g.a})))).catch(()=>{})},[featured,guideLang]);
  const all=featured?articles:[...articles,...guides];
  const Heading=featured?'h2':'h1';
  const CardHeading=featured?'h3':'h2';

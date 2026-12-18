@@ -1,0 +1,417 @@
+@disli-cesitleri-ve-kullanim-alanlari|Gears|Gear types: spur, helical, bevel and worm gears|disli||zincir-disli
+Gears transmit power and motion between two shafts without slip. Spur and helical gears are used on parallel shafts, bevel gears on intersecting shafts, and worm gears on perpendicular shafts that do not intersect.
+#Comparison
+Type|Shaft position|Typical efficiency|Key feature
+Spur|Parallel|97–99%|Simple, no axial load
+Helical|Parallel|96–98%|Quiet, generates axial load
+Bevel|Intersecting|95–98%|90° change of direction
+Worm|Perpendicular, non-intersecting|40–90%|High ratio, heat build-up
+#Selection tip
+At high pitch-line speeds a helical gear reduces noise. The axial force created by the helix angle means the bearing selection must be reviewed.
+?Does a worm gear always self-lock?|No. Self-locking depends on the lead angle and friction, and vibration can release it. A brake is required for load safety.
+@disli-modulu-nasil-bulunur|Gears|How to find a gear module: calculating from measurements|disli||zincir-disli
+For a spur gear the module is found with m = da / (z + 2), where da is the tip diameter and z is the number of teeth. For example, a wheel with an outside diameter of 66 mm and 20 teeth has m = 66/22 = 3.
+#Step by step
+• Count the teeth and measure the outside diameter with a caliper.
+• If the tooth count is odd, two tooth tips are not directly opposite each other; measure from the bore to a tooth tip and complete the diameter.
+• Compare the result with the nearest standard module.
+• Verify the tooth height; it should be approximately 2.25 × m.
+#If the result is not standard
+The gear may be inch-based (diametral pitch), profile-shifted or helical. Check the inch equivalent with DP = 25.4/m.
+?Can two gears with different modules run together?|No. Meshing gears must have the same module and pressure angle.
+@disli-orani-hesaplama|Gears|Gear ratio, speed and torque calculation|disli||cift-disli
+Gear ratio is i = z2/z1 = n1/n2. If a 20-tooth pinion drives a 60-tooth gear, the ratio is 3 and the output speed is one third of the input speed.
+#Multi-stage systems
+The total ratio is the product of the stage ratios. Two stages with ratios of 3 and 4 give a ratio of 12. If each stage is 97% efficient, the total efficiency is about 94%.
+#Idler gear
+A single gear placed in between does not change the ratio; it only reverses the direction of rotation.
+#Center distance
+a = m·(z1 + z2)/2. For module 2 with 20 and 60 teeth it is 80 mm.
+?How high can the ratio be in a single stage?|For spur and helical gears it is usually kept below about 6–8; for higher ratios, adding a stage generally gives a more compact solution.
+@disli-boslugu-backlash|Gears|What is gear backlash and how is it measured?|disli||cift-disli
+Backlash is the clearance between the non-working flanks of meshing teeth. It is needed for the oil film and thermal expansion; too much causes knocking, too little causes heating and seizure.
+#Measurement
+Lock one gear, place a dial indicator tangentially on a tooth of the other at the pitch diameter, and rock it back and forth. Repeat the measurement in at least four positions; the difference indicates runout.
+#Why backlash increases
+• Tooth surface wear.
+• Increased bearing clearance and widened center distance.
+• Loosening of the key or hub connection.
+?Can backlash be eliminated on a positioning machine?|It can be greatly reduced with a preloaded dual gear or a low-backlash gearbox. Running a standard gear with zero backlash is not appropriate.
+@disli-hasarlari-pitting-kirilma|Gears|Gear damage: pitting, wear and tooth breakage|disli||cift-disli
+In a gear, pitting indicates surface fatigue, root fracture indicates bending fatigue or overload, and scoring indicates an inadequate oil film.
+#Reading the damage
+Appearance|Possible cause|First check
+Pits along the pitch line|Surface fatigue|Load, hardness, viscosity
+Scratches in the sliding direction|Oil film breakdown|Oil type, temperature
+Mark at one end of the tooth|Misalignment|Bearings and housing
+Crack at the tooth root|Bending fatigue|Shock, service factor
+#Vibration
+The gear mesh frequency is the number of teeth × shaft speed. A rise in the sidebands around it may be an early sign of eccentricity or wear.
+?Should a pitted gear be replaced immediately?|Initial pits sometimes stop progressing. If the affected area is growing or vibration is increasing, replacement should be planned.
+@reduktor-secimi|Gears|Gearbox selection: ratio, output torque and service factor|guc||cift-disli
+A gearbox is selected by multiplying the required output torque by the service factor. Motor power alone is not enough; output speed, daily operating hours, shock, mounting position and shaft-end load are assessed together.
+#Types
+Type|Approx. efficiency|Use
+Helical|94–98%|Continuous operation
+Worm|50–90%|Intermittent, compact
+Bevel-helical|94–97%|Right-angle output, high torque
+Planetary|90–97%|High torque density
+#Order information
+State the ratio or output speed, torque, motor power and frame, mounting position and output shaft type. The position changes the oil quantity and the location of the breather plug.
+?What service factor should be used?|Close to 1 for smooth load and short operation; 1.5–2 or higher for shock loads and continuous operation. The manufacturer's table is the reference.
+@reduktor-yagi-secimi|Gears|Gearbox oil selection and change interval|gres||yaglama
+Gearbox oil is chosen according to the ISO VG viscosity and oil type stated on the nameplate. VG 220 and VG 320 are common in industrial gearboxes. Synthetic PAG oil must not be mixed with mineral or PAO oil.
+#Change
+A commonly used interval is about 5,000 hours for mineral oil and 10,000 hours or more for synthetic oil. High temperature shortens the interval. The first change may be made earlier because of run-in metal particles.
+#Warning signs in the oil
+• Milky appearance: water contamination.
+• Dark color and burnt smell: overheating.
+• Shiny metal dust: wear.
+?Can EP oil be used in a worm gearbox?|The bronze wheel can be affected by some active sulfur additives. Use only oil that the manufacturer states is suitable for bronze.
+@kremayer-disli-hesabi|Gears|Rack and pinion selection and travel calculation|disli||zincir-disli
+A rack converts pinion rotation into linear motion. The travel per pinion revolution is π·m·z. For module 2 and 20 teeth this is 125.66 mm.
+#Thrust force
+F = 2000·T/d. For a pinion with a pitch diameter of 40 mm, 50 Nm gives a theoretical force of about 2,500 N. Allow a margin for friction and acceleration.
+#Joint
+Rack sections must be aligned using a reference piece with reversed teeth. A pitch error at the joint is heard as a knock on every pass.
+?Straight or helical rack?|The straight type is economical and free of axial load. The helical type is quieter at high speed and has better load sharing.
+@disli-malzemesi-ve-isil-islem|Gears|Gear materials: C45, 16MnCr5, cast iron and polyamide|disli||zincir-disli
+C45 is used for medium loads, case-hardening steel 16MnCr5 for high loads and wear, and polyamide gears for quiet, light-load applications. Surface hardness and grinding quality are as decisive as the material.
+#Comparison
+Material|Typical surface hardness|Use
+C45 quenched and tempered|200–280 HB|General machinery
+C45 induction hardened|50–55 HRC|Medium-high load
+16MnCr5 case hardened|58–62 HRC|Gearbox gears
+Cast iron|180–240 HB|Large, slow wheel
+PA6 / POM|—|Quiet, light load
+#Pinion hardness
+Because pinion teeth mesh more often, it is common practice to make the pinion slightly harder than the wheel.
+?Can a polyamide gear run without lubrication?|It can run at light load. Because temperature and moisture change its dimensions, the backlash is left larger than for a steel gear.
+@zincir-disli-secimi|Chain|Sprocket selection: tooth count, hub and bore|zincir||zincir-disli
+A sprocket is ordered by chain code, number of strands, tooth count, hub type and bore diameter. For smooth running, a small sprocket should preferably have at least 17 teeth.
+#Why 17 teeth?
+The chain wraps around the sprocket like a polygon. Speed fluctuation is about 4% at 11 teeth, falls to around 1.7% at 17 teeth and to 0.8% at 25 teeth.
+#Hub types
+Type|Feature
+Plate (hubless)|Welded or bolted on
+Single hub|Bore and keyway machined afterwards
+Taper bush|Quick removal, low runout
+?With an even number of chain links, should the sprocket have an odd tooth count?|It is preferred. It prevents the same link and tooth from meeting repeatedly, spreading the wear.
+@zincir-uzamasi-olcumu|Chain|How to measure chain elongation and when to replace|zincir||zincir
+Chain elongation is found by comparing the taut length of a given number of links with the nominal length. A limit of 2–3% is taken for general drives, and about 1–1.5% for large sprockets or precision systems.
+#Example
+On an 08B chain, 20 pitches nominally measure 254 mm. If 259.1 mm is measured, the elongation is 2%.
+#Measurement notes
+• Keep the chain taut; a slack measurement is misleading.
+• Measure from the inside and outside of the rollers and average.
+• Repeat in more than one section.
+?Can links be removed from an elongated chain?|Tension is corrected, but because the pitch has grown the chain keeps climbing the sprocket tooth tips. A chain beyond the limit must be replaced.
+@zincir-yaglama|Chain|Chain lubrication methods and the right oil|zincir||yaglama
+In a chain the oil must reach the area between pin and bush. Oil should be applied between the inner and outer plates on the slack strand. Thick grease applied on the outside often cannot reach the inner surfaces.
+#Methods
+Chain speed|Common method
+Low|Brush or manual
+Medium|Drip
+High|Oil bath or disc
+Very high|Pressurized spray
+#Viscosity by temperature
+If the ambient temperature is 5–40 °C, oils of VG 100–150 are common; use thinner oil in the cold and thicker oil in the heat.
+?When is a dry lubricant suitable?|It is suitable in environments where dust and fibers stick to oil. Load and application interval should be verified from the product data.
+@zincir-gerginligi-ve-hizalama|Chain|Chain tension and sprocket alignment|zincir||zincir
+In a horizontal chain drive, slack-strand sag is generally left at 2–4% of the center distance. This value is kept lower for vertical or shock-loaded drives.
+#Consequences
+Condition|Symptom
+Too tight|Bearing heating, fast wear
+Too slack|Whipping, tooth skipping
+Misaligned|Side polish on the inner plates
+#Alignment
+Place a straightedge against the side faces of the sprockets, then measure shaft parallelism. Position the tensioner sprocket on the slack strand so that it engages at least three teeth.
+?Does a chain need pre-tension like a V-belt?|No. A chain is positively engaged; constant high pre-tension only increases wear.
+@konveyor-zinciri-secimi|Chain|Conveyor chain selection: pitch, attachments and pull|zincir||zincir
+Conveyor chain is selected according to the pull force calculated from the total friction of the load. Pitch, attachment type, environment and sprocket tooth count are determined together.
+#Simple pull calculation
+On a horizontal line F ≈ g · μ · (carried mass + chain mass). For 500 kg total mass and a friction coefficient of 0.2 this is about 981 N. With two chains the load may not be shared equally.
+#Attachment plates
+• K1/K2: horizontal mounting lug on both sides.
+• A1/A2: mounting lug on one side.
+• Extended pin: side carrier attachment.
+?Is selection made by breaking load?|Breaking load is not working load. For general drives a safety factor of 7–10 is mostly required; special rules apply to personnel or lifting loads.
+@paslanmaz-zincir-secimi|Chain|Differences between stainless, nickel-plated and plastic chain|zincir||zincir
+Stainless chain is considered for continuously wet or chemical environments, nickel-plated chain for light moisture, and plastic chain for lubricant-free and hygienic conveying. Stainless chain has lower wear and load capacity than heat-treated steel chain of the same size.
+#Table
+Type|Corrosion resistance|Load|Lubrication
+Carbon steel|Low|High|Required
+Nickel-plated|Medium|High|Required
+AISI 304|High|Medium-low|Recommended
+Plastic links|Very high|Low|Mostly not required
+#Warning
+Chlorinated cleaners can cause pitting corrosion in AISI 304; 316 is more resistant.
+?Can a standard sprocket be fitted to stainless chain?|The pitch matches. If corrosion resistance is required, the sprocket should also be stainless or a suitable plastic.
+@kasnak-cesitleri|Pulleys and belts|Pulley types: V, timing, flat and variable-speed|kayis||kasnak
+V-pulleys are used for general power transmission, timing pulleys for synchronous motion, flat pulleys for high speed and light load, and variable-speed pulleys for stepless speed change.
+#Order information
+Type|What to specify
+V|Profile, number of grooves, diameter, bush
+Timing|Profile, tooth count, belt width, flange
+Flat|Diameter, width, crown
+#Material
+Cast iron is durable and damps vibration. Aluminum is chosen for low inertia; plastic is for light loads.
+?What does the code 3SPA200 mean?|It generally indicates a pulley with 3 grooves, SPA profile and 200 mm effective diameter. An additional code may give the bush type.
+@konik-burc-taper-lock|Pulleys and belts|Taper bush (taper lock) sizes and installation|kayis||konik-burc
+A taper bush clamps a pulley or sprocket to the shaft with screws. In the four-digit code, the first two digits give the approximate maximum bore and the last two give the length in tenths of an inch: for 2012, approximately 2.0 and 1.2 inches.
+#Common bushes
+Code|Approx. maximum bore (mm)
+1108|28
+1210|32
+1610|42
+2012|50
+2517|65
+3020|75
+3535|90
+#Installation
+• Fit the tapered surfaces clean and free of oil.
+• Tighten the screws in sequence to the manufacturer's torque.
+• Re-check the torque after a short run.
+• To remove, insert the screw into the jacking hole and tighten.
+?Can it be used without a key?|Friction may suffice for light loads; for full torque the manufacturer's key requirement must be followed.
+@kayis-gerginligi-olcumu|Pulleys and belts|How to measure belt tension|kayis||kayis
+Belt tension is measured by deflection force or vibration frequency. The practical deflection method is to compare the force that produces about 1.6 mm of deflection per 100 mm of free span with the manufacturer's table.
+#Frequency method
+T = 4·m·L²·f², where m is the belt mass per meter (kg/m), L is the free span (m) and f is the frequency (Hz). For 0.12 kg/m, 0.5 m and 40 Hz the tension is 192 N.
+#New belt
+A new V-belt seats into the groove during the first hours and loosens. After running it, re-measure and adjust to the operating tension.
+?Is pressing with a finger enough?|It gives only a rough check. Excess tension can raise bearing load without being noticed.
+@kayis-arizalari|Pulleys and belts|Why does a V-belt break, squeal or roll over?|kayis||kayis
+Belt noise mostly comes from low tension and slip, a belt rolling in the groove from misalignment or vibration, and sudden breakage from shock or damage during installation.
+#Symptom table
+Symptom|Possible cause
+Glazing on the side face|Slip, worn pulley
+Transverse cracks|Small pulley, temperature
+Swelling and softening|Oil or chemical
+Slackness of a single belt|Mismatched set, inner cord damage
+#Measure the pulley too
+Check with a groove profile gauge. If the groove wall is pitted or the belt bottoms out, a new belt will fail quickly.
+?Does belt dressing spray solve the noise?|It may silence it temporarily but hides the cause. Correct the alignment, tension and wear.
+@kasnak-hizalama|Pulleys and belts|Pulley alignment: laser and straightedge method|kayis||kasnak
+There are two separate errors in pulley alignment: lateral offset of the grooves and angular misalignment of the shafts. The total error is generally targeted below 0.5° for V-belts and below 0.25° for timing belts.
+#Sequence
+• Check the pulley runout and its fit on the shaft.
+• Eliminate soft foot at the motor feet.
+• Correct angular error first, then axial error.
+• Apply tension and repeat the measurement.
+#How much is 0.5°?
+It means about 4.4 mm of offset at a distance of 500 mm.
+?Can a straightedge be used on pulleys of different thickness?|Measuring from the edge is misleading. Use a laser or in-groove target that references the groove center.
+@v-kayis-mi-triger-mi-zincir-mi|Pulleys and belts|V-belt, timing belt and chain compared|kayis||triger
+V-belts are preferred for shock loads and low cost, timing belts for slip-free, lubricant-free synchronous drives, and chain for high force at low speed and harsh environments.
+#Comparison
+Feature|V-belt|Timing belt|Chain
+Typical efficiency|93–96%|97–99%|96–98%
+Slip|Yes|No|No
+Lubrication|No|No|Required
+Under overload|Slips|Jumps teeth|Strained
+Noise|Low|Medium|Medium-high
+#Notes on conversion
+When changing from a V-belt to a timing belt, the slip protection is lost. Start-up shock can pass directly to the shaft and machine; a soft starter may be needed.
+?Is energy saving guaranteed?|No. The gain depends on the condition of the existing belt. Verify with power measurement before and after.
+@triger-kasnak-olcusu|Pulleys and belts|How to find timing pulley size and tooth count|triger||triger
+The pitch diameter of a timing pulley is found with d = z·p/π. Because the pitch diameter is the circle the belt cord runs on, it is slightly larger than the outside diameter measured with a caliper.
+#Example
+For an HTD 8M pulley with 30 teeth the pitch diameter is 30·8/π = 76.39 mm. The measured outside diameter comes out at about 75 mm.
+#Identification steps
+• Measure ten teeth to find the pitch.
+• Check whether the tooth form is round or trapezoidal.
+• Note the tooth count, width, flange and bore size.
+?What is the minimum number of teeth in mesh?|For full power, at least 6 teeth in mesh are generally required. With fewer teeth in mesh, the load capacity is reduced.
+@yag-kecesi-montaji|Seals|How to install an oil seal: installation mistakes|kece||kece
+An oil seal is installed with the lip lubricated, square to the housing, using a driving tool close to its outside diameter. The spring-loaded lip must face the oil to be retained.
+#Installation steps
+• Clean the shaft and housing of burrs, rust and marks.
+• Apply working oil or suitable grease to the lip.
+• Cover the keyway and thread with tape or a sleeve.
+• Seat the seal square with even force.
+#Shaft requirements
+A surface roughness of Ra 0.2–0.8 µm and a hardness of at least about 45 HRC are generally required. Spiral grinding marks can pump oil outward.
+?Why does a new seal leak immediately?|Installation the wrong way round, a cut lip, a worn shaft, a blocked breather or an excessive oil level are the most common causes.
+@kece-tipleri-tc-sc-tb|Seals|Seal types: TC, SC, TB, SB and VC compared|kece||kece
+In market codes, T denotes a double lip with a dust lip and S a single lip. The second letter C indicates a rubber outer surface and B a metal one. The V type mostly has no spring.
+#Table
+Type|Outer surface|Dust lip|Spring
+SC|Rubber|No|Yes
+TC|Rubber|Yes|Yes
+SB|Metal|No|Yes
+TB|Metal|Yes|Yes
+VC|Rubber|No|No
+#Selection
+A rubber outer surface seals well in aluminum or split housings. A metal outer surface seats more rigidly but is more sensitive to housing quality.
+?Are the codes the same for every brand?|No. In DIN 3760, type A has a rubber and type B a metal outer surface; AS and BS have dust lips. Verify with the cross-section drawing.
+@kece-mil-hizi-siniri|Seals|Seal surface speed calculation and material limits|kece||kece
+Seal lip speed in m/s is found with v = π·d·n/60,000. A 50 mm shaft turning at 3,000 rpm gives 7.85 m/s.
+#Approximate limits
+Material|Unpressurized operation
+NBR|10–14 m/s
+ACM|about 20 m/s
+FKM|30–35 m/s
+PTFE lip|30 m/s and above
+#What lowers the limit
+Grease lubrication, a dust lip, pressure and insufficient oil raise the lip temperature. A standard seal is generally suitable only for about 0.2–0.5 bar of pressure.
+?Is lip temperature the same as oil temperature?|No. Because of friction, the lip can be 20–40 °C hotter than the oil.
+@v-ring-ve-labirent-kece|Seals|V-ring, labyrinth and felt seal differences|kece||v-ring
+A V-ring is a rubber ring that rotates with the shaft and contacts a face. A labyrinth seal is non-contact and suitable for high speed. A felt seal is a simple solution for low-speed, grease-lubricated bearings.
+#Comparison
+Type|Contact|Strength|Weakness
+V-ring|On the face|Dust and water splash|Does not hold pressure
+Labyrinth|None|High speed, no wear|Inadequate against standing water
+Felt seal|On the shaft|Cheap, easy|Low speed
+Radial seal|On the shaft|Oil retention|Shaft wear
+#Combined use
+In muddy environments, using a V-ring or labyrinth on the outside and a radial seal on the inside protects the main lip.
+?Can a V-ring replace an oil seal?|Generally no. It should not be used as the primary seal below the oil level.
+@mekanik-salmastra-secimi|Seals|Mechanical seal selection and causes of leakage|kece||kece
+A mechanical seal seals by means of a thin fluid film between two flat faces, one rotating and one stationary. A safe selection cannot be made without the fluid, pressure, temperature, shaft diameter and speed all being given.
+#Face pairs
+Pair|General use
+Carbon – ceramic|Clean water, light duty
+Carbon – silicon carbide|Water and many chemicals
+SiC – SiC|Abrasive liquid
+TC – TC|Shock-loaded, abrasive duty
+#Causes of leakage
+• Dry running and face cracks.
+• Crystallizing fluid.
+• Coupling misalignment and shaft runout.
+• Installation with fingerprints or dirt.
+?Are a few drops of leakage normal?|Invisible vaporization is normal. Continuous dripping is considered a fault; for hazardous fluids no visible leakage should be accepted.
+@hidrolik-kece-secimi|Seals|Hydraulic cylinder seals: rod, piston and wiper seals|kece||hidrolik-kece
+The rod seal prevents external leakage along the rod, the piston seal prevents internal leakage between the two chambers, and the wiper prevents dirt ingress. The wear band carries the load and prevents metal contact.
+#From symptom to part
+Symptom|First suspect
+Oil seeping from the rod|Rod seal, rod surface
+Slow drift down under load|Piston seal or valve
+Longitudinal scratch on the rod|Dirt, wiper, wear band
+#Taking measurements
+The old seal may have swollen; measure the groove diameter and width in the cylinder and the rod diameter. Add the fluid, pressure and temperature.
+?Can a pressurized cylinder be opened right away?|No. Support the load mechanically and release the pressure completely. Pressurized oil can penetrate the skin and cause serious injury.
+@mil-asinmasi-kece-burcu|Seals|How to repair a shaft worn at the seal location|kece||kece
+The groove cut by the seal lip is remedied with a thin repair sleeve, plating and grinding, or shaft replacement. For a shallow groove the sleeve is usually the quickest option and often allows a seal of the same size to be used.
+#Decision
+Condition|Option
+Shallow groove felt with a fingernail|Repair sleeve
+Deep groove|Filler and sleeve, or plating
+Crack, bend|Replace the shaft
+#Sleeve installation
+Measure the shaft at an unworn location and drive the sleeve on straight with its own installation tool. Fill a deep groove with suitable metal filler.
+?Is it acceptable to shift the seal a few millimeters?|It can be if the housing depth allows. The lip must land on a clean shaft area and the oil channel must not be blocked.
+@kama-olculeri-din-6885|General industry|Key dimensions: DIN 6885 table|guc||kaplin
+The DIN 6885 parallel key section is selected according to shaft diameter. For example, an 8×7 mm key is used for a 25 mm shaft and a 12×8 mm key for a 40 mm shaft.
+#Table (mm)
+Shaft diameter|Key b×h|Shaft keyway t1|Hub keyway t2
+10–12|4×4|2.5|1.8
+12–17|5×5|3|2.3
+17–22|6×6|3.5|2.8
+22–30|8×7|4|3.3
+30–38|10×8|5|3.3
+38–44|12×8|5|3.3
+44–50|14×9|5.5|3.8
+50–58|16×10|6|4.3
+58–65|18×11|7|4.4
+65–75|20×12|7.5|4.9
+#Length check
+The key side-face pressure is approximately checked with p = 2000·T/(d·l·(h − t1)). If the hub material is weaker, the limit is taken from the hub.
+?Which is chosen at a boundary diameter?|In the standard, each range runs from just above the lower value up to and including the upper value; a 30 mm shaft falls in the 8×7 group.
+@civata-sikma-torku|General industry|Bolt tightening torque table: 8.8, 10.9, 12.9|guc||kaplin
+Bolt torque depends on diameter, grade and friction. For a friction coefficient of about 0.12–0.14, common values are 45–50 Nm for an M10 grade 8.8 and 80–85 Nm for an M12.
+#Approximate torque (Nm), coarse thread
+Bolt|8.8|10.9|12.9
+M6|10|14|17
+M8|25|36|43
+M10|49|72|84
+M12|85|125|145
+M16|210|310|365
+M20|425|610|710
+#Warning
+Friction drops on oiled or coated bolts; the same torque can overstress the bolt. The machine manufacturer's value always takes precedence.
+?Can a bolt be reused?|A bolt that has been tightened to yield, stretched or has thread damage must not be used. Replace it in critical joints.
+@tolerans-nedir-h7-g6|General industry|What is H7/g6 tolerance? How to read a fit table|isitma||bilyali
+H7 is the tolerance zone of the hole and g6 that of the shaft. At 25 mm, an H7 hole is +0/+21 µm and a g6 shaft is −7/−20 µm; together they give a clearance of 7–41 µm.
+#Common fits
+Fit|Character|Example
+H7/f7|Clearance|Oil-lubricated plain bearing
+H7/g6|Close clearance|Precision sliding
+H7/h6|Sliding|Locating
+H7/k6|Transition|Keyed hub
+H7/p6|Interference|Permanent bush
+#Deviations for a 25 mm shaft
+Zone|µm
+g6|−7 / −20
+h6|0 / −13
+k6|+15 / +2
+m6|+21 / +8
+p6|+35 / +22
+?What does the letter case mean?|A capital letter denotes a hole and a lowercase letter a shaft. The number sets the tolerance width; a smaller number is narrower.
+@yuzey-puruzlulugu-ra|General industry|What is Ra surface roughness? Machining table|isitma||bilyali
+Ra is the average of the absolute deviations of the surface profile from the mean line and is given in micrometers. A smaller Ra means a smoother surface, but on its own it does not describe oil retention or scratch depth.
+#Typical values
+Process|Ra (µm)
+Rough turning|6.3–12.5
+Fine turning|0.8–3.2
+Grinding|0.2–0.8
+Honing|0.05–0.4
+Lapping|0.02–0.2
+#Application
+For bearing seats Ra 0.4–1.6 µm is generally targeted, and 0.2–0.8 µm at the seal location.
+?Are Ra and Rz the same?|No. Rz is based on peak-to-valley height. There is no fixed conversion factor; Rz is usually 4–7 times Ra.
+@celik-cinsleri-c45-st37-42crmo4|General industry|St37, C45, 42CrMo4: steel grades and uses|guc||kaplin
+St37 (S235) is used in general construction, C45 in medium-loaded shafts, and 42CrMo4 in high-strength shafts and bolts. Yield strength, weldability and heat treatment are assessed together when selecting.
+#Comparison
+Steel|Approx. yield (MPa)|Weldability|Use
+S235 / St37|235|Easy|Frame, plate
+S355 / St52|355|Good|Loaded structure
+C45|340–490|Needs care|Shaft, pin
+42CrMo4 quenched and tempered|650–900|Difficult|Heavily loaded shaft
+16MnCr5|Depends on core|Medium|Case-hardened gear
+#Documentation
+For a critical part, ask for the material certificate and the heat-treated hardness. Guessing the grade from color or sparks is not reliable.
+?Does a C45 shaft need to be hardened?|If a seal, needle roller bearing or sliding surface runs on it, induction hardening is often required.
+@kestirimci-bakim-nedir|General industry|What is predictive maintenance? Methods and a starting plan|frekans||durum-izleme
+Predictive maintenance means detecting a failure in advance from changes in vibration, temperature, oil or current data and planning the intervention. The aim is not to take the most measurements, but to take the measurement that drives a decision.
+#Choosing a method
+Method|Where it is strong
+Vibration|Balance, alignment, bearings, gears
+Thermography|Panels, couplings, friction
+Oil analysis|Gearboxes, hydraulics
+Ultrasound|Early lubrication loss, air leaks
+#Getting started
+• Select 10 machines whose downtime is costly.
+• Mark fixed measurement points.
+• Take a baseline in good condition.
+• Write down the alarm threshold and the person responsible.
+?Does it completely replace planned maintenance?|No. Tasks such as filters, safety equipment and statutory inspections remain time-based.
+@titresim-siniri-iso-10816-20816|General industry|How many mm/s should machine vibration be? The ISO 20816 approach|frekans||durum-izleme
+For medium-size machines on rigid mounts, below about 1.4 mm/s is often used as new machine, below 2.8 mm/s as long-term operation, and above 4.5 mm/s as the damage-risk zone. Limits vary with machine group and foot type.
+#Zones
+Zone|Meaning
+A|Newly commissioned machine
+B|Unrestricted long-term operation
+C|Limited period, plan correction
+D|May cause damage
+#Measurement
+Take horizontal, vertical and axial measurements on the bearing. RMS velocity at 10–1,000 Hz is for general condition; for early bearing faults, high-frequency envelope measurement is also needed.
+?Can a decision be made from a single measurement?|The rate of change matters as well as the level. Compare with past measurements at the same load and speed.
+@enerji-verimliligi-motor-ie3-ie4|General industry|IE3 vs IE4 motor difference and savings calculation|guc||kaplin
+The IE class indicates motor efficiency; IE4 is more efficient than IE3. Annual savings are calculated with shaft power × hours × (1/η1 − 1/η2).
+#Example
+For 11 kW shaft power, 6,000 hours and efficiencies of 91.4% and 93.3%, the difference is about 1,470 kWh per year. Multiply by your electricity price to find the payback period.
+#Check the system first
+On a throttled fan or pump, speed control can save more than a motor replacement. An oversized motor also has lower efficiency and power factor at low load.
+?Does a rewound motor lose efficiency?|With the correct method the loss can be very small. A winding stripped with excessive heat can damage the lamination stack and increase losses.
+@is-guvenligi-kilitleme-etiketleme|General industry|How is lockout/tagout (LOTO) applied in maintenance?|||kaplin
+Lockout/tagout prevents unexpected start-up of the machine and the release of stored energy during maintenance. Pressing the stop button is not energy isolation.
+#Basic sequence
+• Identify all energy sources such as electrical, air, hydraulic, spring and gravity.
+• Notify those concerned and stop the machine.
+• Isolate the energy and apply a personal lock and tag.
+• Release or mechanically support residual energy.
+• Have an authorized person verify de-energization and attempt a start.
+#Restoration
+Remove tools and people, and refit the guards. Each worker must remove only their own lock.
+?Can it be skipped for short jobs?|A short duration does not remove the risk. The workplace's written procedure and risk assessment must be applied.
